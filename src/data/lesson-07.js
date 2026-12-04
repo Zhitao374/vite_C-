@@ -1,31 +1,50 @@
 export default {
   title: "第 7 讲 一维数组",
   subtitle: "一排储物柜，批量装数据",
-  total: 23,
+  total: 21,
   category: "语法与基础算法",
   slides: [
     /* ===== 1 封面 ===== */
     { id: 1, type: "cover", title: "一维数组", subtitle: "一排储物柜，批量装数据", chapterTag: false, data: { accentWord: "数组", meta: ["青少年信息学竞赛 C++ 入门课程", "CSP-J/S 冲刺 · 第 7 讲"] } },
 
-    /* ===== 2 钩子 ===== */
+    /* ===== 2 钩子：50 个变量的噩梦 ===== */
     {
       id: 2, type: "dialog", title: "50 个变量的噩梦", subtitle: "变量只能存一个，那一批数据怎么办？", chapterTag: "第 7 讲 · 开场",
-      data: { lines: [ { who: "student", text: "小 C，老师让我写个程序，输入全班 50 个人的成绩，然后倒序输出。" }, { who: "robot", text: "那你就定义 50 个变量呗：<code>int a1, a2, a3... a50;</code>" }, { who: "student", text: "这也太蠢了吧！如果是全校 1000 个人的成绩呢？" }, { who: "robot", text: "这就是为什么我们需要新武器。变量，只能存<b>一个</b>数据。当数据成群结队时，变量就不够用了。" }, { who: "student", text: "那用什么？" }, { who: "robot", text: "在数学里，如果有一批数据，我们会怎么写？我们会设一个<b>数列</b>：\\( a_1, a_2, a_3 ... a_n \\)。<br>在 C++ 里，这种能一口气装下一批数据的连续空间，叫<b>「数组」</b>。" } ] }
+      data: { lines: [ { who: "student", text: "小 C，老师让我写个程序，输入全班 50 个人的成绩，然后倒序输出。" }, { who: "robot", text: "那你就定义 50 个变量呗：<code>int a1, a2, a3... a50;</code>" }, { who: "student", text: "这也太蠢了吧！如果是全校 1000 个人的成绩呢？" }, { who: "robot", text: "这就是为什么我们需要新武器。变量，只能存<b>一个</b>数据。当数据成群结队时，变量就不够用了。" }, { who: "student", text: "那用什么？" }, { who: "robot", text: "在数学里，如果有一批数据，我们会设一个<b>数列</b>：\\( a_1, a_2, a_3 ... a_n \\)。<br>在 C++ 里，这种能一口气装下一批数据的连续空间，叫<b>「数组」</b>。" } ] }
     },
 
     /* ===== 3 作战地图 ===== */
     {
       id: 3, type: "timeline", variant: "map", title: "本讲作战地图", subtitle: "四站闯关，搞定批量数据",
-      data: { items: [ { icon: "🧮", badge: "第一站", title: "数列与遍历", desc: "数组的语法", points: ["定义与访问", "配合 for 循环遍历", "避开越界陷阱"] }, { icon: "🏆", badge: "第二站", title: "擂台算法", desc: "求最大值", points: ["经典打擂台", "边界处理", "初始化陷阱"] }, { icon: "💥", badge: "第三站", title: "机房防崩", desc: "大数组急救", points: ["为什么闪退", "全局变量", "栈溢出（RE）"] }, { icon: "💡", badge: "第四站", title: "思维拓展", desc: "计数数组", points: ["把值当下标", "桶的思想", "逆序实战"] } ] }
+      data: { items: [ { icon: "🧮", badge: "第一站", title: "数列与遍历", desc: "数组的语法", points: ["定义与访问", "配合 for 循环遍历", "避开越界陷阱"] }, { icon: "🏆", badge: "第二站", title: "擂台算法", desc: "求最大值", points: ["经典打擂台", "找最大下标"] }, { icon: "💥", badge: "第三站", title: "机房防崩", desc: "大数组急救", points: ["为什么闪退", "全局变量", "栈溢出（RE）"] }, { icon: "🔄", badge: "第四站", title: "逆序实战", desc: "下标随意控", points: ["倒着遍历", "起止控制"] } ] }
     },
 
-    /* ===== 4 为什么需要数组 ===== */
+    /* ===== 4 物理具象化：到底什么是数组？ ===== */
     {
-      id: 4, type: "origin", title: "为什么需要数组？", subtitle: "从离散变量到连续数列", chapterTag: "第 7 讲 · 概念理解",
-      data: { problem: { title: "变量是“单间”，数组是“大平层”", points: ["定义 100 个变量是噩梦，而且无法配合循环。", "数学里的数列，用下标来区分每一项（如 \\(a_5\\)）。", "数组就是内存里连续排布的一段数列。"] }, evolution: [ { icon: "📦", era: "单间", title: "普通变量", desc: "<code>int a = 10;</code> 只能存一个数" }, { icon: "🏢", era: "大平层", title: "数组", desc: "<code>int a[100];</code> 一口气申请 100 个连续座位" }, { icon: "🔁", era: "自动处理", title: "循环 + 数组", desc: "用 <code>for</code> 循环控制下标，自动批量处理" } ], summary: { title: "数组 = 内存里的数学数列", desc: "数组名就是数列的名字，下标就是第几项。<br>有了它，程序才能处理“批量数据”。", code: "int a[5];  // 申请 5 个连续座位\n// 数学里的 a_1, a_2... \n// C++ 里的 a[0], a[1]..." } }
+      id: 4, type: "split", title: "到底什么是数组？", subtitle: "变量是“单间”，数组是“大班级”", chapterTag: "第 7 讲 · 概念理解",
+      data: {
+        intro: "📖 一句话总结：<b>数组，就是一组“相同类型”变量的集合。</b><br>为了好懂，你可以把数组想象成一个<b>班级</b>，而里面的元素就是<b>学生</b>。",
+        panes: [
+          {
+            title: "❌ 以前的痛点：变量是散落的",
+            icon: "📦",
+            items: [
+              { desc: "<code>int a;</code><br><code>int b;</code><br><code>int c;</code><br><br>就像三个没有学号、到处乱跑的学生。如果要存 100 个数，难道要给他们起 100 个毫无规律的名字吗？" }
+            ]
+          },
+          {
+            title: "✅ 现在的方法：给班级取个名字",
+            icon: "🏢",
+            items: [
+              { desc: "我们只要起 <b>1</b> 个名字（比如叫 <code>a</code>），就能把全班同学排成整齐的一排：<br><br><div style='display:flex; gap:4px; text-align:center; font-family:var(--font-code); margin-top:6px; font-size:14px;'><div style='flex:1; padding:10px 0; background:var(--primary-soft); border:2px solid var(--primary); border-radius:6px;'><div style='opacity:0.6; font-size:12px; margin-bottom:4px;'>a[0]</div>小明</div><div style='flex:1; padding:10px 0; background:var(--primary-soft); border:2px solid var(--primary); border-radius:6px;'><div style='opacity:0.6; font-size:12px; margin-bottom:4px;'>a[1]</div>小红</div><div style='flex:1; padding:10px 0; background:var(--primary-soft); border:2px solid var(--primary); border-radius:6px;'><div style='opacity:0.6; font-size:12px; margin-bottom:4px;'>a[2]</div>小刚</div><div style='flex:1; padding:10px 0; background:var(--primary-soft); border:2px solid var(--primary); border-radius:6px;'><div style='opacity:0.6; font-size:12px; margin-bottom:4px;'>a[3]</div>小丽</div></div><div style='text-align:center; margin-top:10px; font-size:15px; line-height:1.5;'><b>班级名 <code>a</code></b> 代表所有人，<br><b>学号 <code>[0]</code>~<code>[3]</code></b> 用来精准找人。<br>你想找小刚，直接喊 <code>a[2]</code> 就行！</div>" }
+            ]
+          }
+        ],
+        footer: '<b>📌 灵魂拷问</b>：如果班里有 5 个人，学号是 0, 1, 2, 3, 4。那最后一个学号是 5 还是 4？<br>答案当然是 <b>4</b>。在 C++ 里，<b>班级人数是 n，学号最大就是 n-1。</b>'
+      }
     },
 
-    /* ===== 5 数组定义与访问 ===== */
+    /* ===== 5 语法落地：如何开柜子 ===== */
     {
       id: 5, type: "code-split", title: "数组的定义与初始化", subtitle: "三种常见姿势",
       data: { 
@@ -33,46 +52,53 @@ export default {
         codeFile: "codes/lesson-07/array-basic.cpp", 
         snippet: "main", 
         annotations: [ 
-          { line: 6, title: "int a[5];", desc: "<b>方式一：只开空间</b>。如果不赋值，里面装的是随机的垃圾值，必须像下一行那样挨个赋值。" }, 
+          { line: 6, title: "int a[5];", desc: "<b>方式一：只开空间</b>。如果不赋值，里面装的是随机的垃圾值。" }, 
           { line: 9, title: "int b[3] = {1, 2, 3};", desc: "<b>方式二：大括号初始化</b>。按顺序把 1, 2, 3 塞进 b[0], b[1], b[2]。" }, 
           { line: 10, title: "int c[10] = {0};", desc: "<b>方式三：全部清零</b>。注意！只写一个 0，编译器会自动把剩下所有的位置都填满 0。" } 
         ], 
-        output: "10 2 0",
-        extra: { desc: '<b>🤔 灵魂拷问</b>：如果数组有 100 个元素，难道我们要写 100 行 <code>a[0]=...; a[1]=...</code> 吗？或者用大括号写 100 个 0？这也太蠢了。这就必须请出上节课学的「循环」了。但在那之前，必须先弄清楚数组的编号规律。', variant: 'flat' }
+        output: "10 2 0"
       }
     },
 
-    /* ===== 6 为什么下标从 0 开始 ===== */
+    /* ===== 6 认知冲突：100个柜子怎么装满？ ===== */
     {
-      id: 6, type: "grid", title: "为什么下标从 0 开始", subtitle: "数学与程序的认知差异", chapterTag: "第 7 讲 · 概念理解",
-      data: { cards: [ { icon: "📏", title: "偏移量原理", desc: "数组的本质是内存地址的<b>偏移量</b>。<br>你找第 0 个，就是原地不动（偏移 0）。<br>找第 1 个，就是往后偏移 1 格。" }, { icon: "🧮", title: "数学 vs C++", desc: "数学中的数列 \\(a_1, a_2\\) 从 1 开始。<br>C++ 为了追求极致的计算速度，选择了底层物理距离的 0 开始。" }, { icon: "🛡️", title: "保命口诀", desc: "循环写 <code>for(i=0; i&lt;n; i++)</code>。<br><b>大小是 n，下标是 0 到 n-1。</b><br>多写一个 <code>=</code> 就会越界。" } ], extra: { title: "📖 历史趣闻 · C 语言之父的取舍", desc: '<div>1972 年，C 语言之父 <b>丹尼斯·里奇</b> 在设计数组时，做了一个决定：<b>下标从 0 开始</b>。</div><div>为什么？因为当时计算机内存极小，编译器要把代码翻译成机器码。<br>如果数组从 1 开始，每次计算元素位置，CPU 都要多执行一条 <code>减 1</code> 的指令。</div><div>为了让全世界每天运行的几十亿个程序快那么零点几秒，他选择了反人类直觉的 0。<br><b>这就是底层程序员的极致追求。</b></div>', variant: "card-primary" } }
+      id: 6, type: "dialog", title: "遇到麻烦了：纯手工赋值", subtitle: "如果我要读入 100 个人的成绩呢？", chapterTag: "第 7 讲 · 概念理解",
+      data: {
+        lines: [
+          { who: "student", text: "老师，刚才我学会了 a[0]=10; a[1]=20; 但这也太累了吧！" },
+          { who: "robot", text: "如果题目让你输入 100 个数字存入数组，你打算怎么写？" },
+          { who: "student", text: "难道我要写 100 行 <code>cin >> a[0];</code> 一直到 <code>cin >> a[99];</code> 吗？" },
+          { who: "robot", text: "当然不是。还记得上一节课学的 <b>循环</b> 吗？<br>刚才我们写的下标 <code>0, 1, 2...</code>，是不是刚好可以用循环变量 <code>i</code> 来代替？" }
+        ]
+      }
     },
 
     /* ===== 7 黄金搭档：循环 + 数组 ===== */
     {
-      id: 7, type: "code-walkthrough", title: "黄金搭档：循环 + 数组", subtitle: "怎么把数据成批装进柜子？", chapterTag: "第 7 讲 · 概念理解",
+      id: 7, type: "code-walkthrough", title: "黄金搭档：循环 + 数组", subtitle: "自动批量装数据", chapterTag: "第 7 讲 · 概念理解",
       data: { 
-        intro: "📖 <b>任务需求</b>：读入 5 个数字，原样输出。<br>怎么做？<b>用一个循环负责存，另一个循环负责取</b>。看程序是怎么一步步跑起来的：", 
+        intro: "📖 有了循环变量 <code>i</code> 充当自动变化的“门牌号”，我们就能成批地操作数组了。<br>看程序是怎么一步步把数据装进柜子的：", 
         codeFile: "codes/lesson-07/array-loop.cpp", 
         snippet: "main", 
         steps: [ 
-          { title: "1. 准备柜子", line: 7, vars: { n: "5", "a": "[ ]" }, note: "首先读入 <code>n=5</code>。<br>然后申请一个大小为 100 的数组（留足余量），准备装数据。" }, 
-          { title: "2. 循环存数据", line: 11, vars: { i: "0", "a[0]": "1" }, note: "进入第一个 <code>for</code> 循环。<br>当 <code>i=0</code> 时，读入第一个数 <code>1</code>，存入 <code>a[0]</code>。" }, 
-          { title: "3. 存满 5 个", line: 11, vars: { i: "4", "a": "[1, 2, 3, 4, 5]" }, note: "循环不断推进，直到 <code>i=4</code>，把第 5 个数 <code>5</code> 存入 <code>a[4]</code>。<br>此时，所有的数据都稳稳地装在柜子里了。" }, 
-          { title: "4. 循环取数据", line: 15, vars: { i: "0", "输出": "1 " }, note: "进入第二个 <code>for</code> 循环。<br><code>i</code> 重新从 0 开始，把 <code>a[0]</code> 到 <code>a[4]</code> 里的数据依次拿出来打印。" } 
+          { title: "1. 准备柜子", line: 7, vars: { n: "3", "a": "[ ]" }, note: "首先读入 <code>n=3</code>。<br>然后申请一个足够大的数组，准备装数据。" }, 
+          { title: "2. i=0 存入 1", line: 11, vars: { i: "0", "a": "[1, -, -]" }, note: "进入第一个 <code>for</code> 循环。<br><code>i=0</code>，读入 1，存入 <code>a[0]</code>。" }, 
+          { title: "3. i=1 存入 2", line: 11, vars: { i: "1", "a": "[1, 2, -]" }, note: "循环推进，<code>i=1</code>，读入 2，存入 <code>a[1]</code>。" }, 
+          { title: "4. i=2 存入 3", line: 11, vars: { i: "2", "a": "[1, 2, 3]" }, note: "<code>i=2</code>，存入最后一个数 3。柜子装满！" },
+          { title: "5. 自动取数据", line: 15, vars: { i: "0", "输出": "1 " }, note: "用另一个循环，让 i 重新从 0 开始，依次取出。" } 
         ], 
-        output: "（输入 5 个数：1 2 3 4 5）\n1 2 3 4 5",
-        extra: { desc: '<b>📌 套路总结</b>：用数组配合循环时，通常都是“一个循环负责 <code>cin</code> 存数据，另一个循环负责 <code>cout</code> 取数据”。这就是批量处理数据的终极公式！', variant: 'flat' }
+        output: "（输入 3 个数：1 2 3）\n1 2 3",
+        extra: { desc: '<b>📌 套路总结</b>：数组配合循环时，<code>for</code> 循环里的 <code>i</code> 刚好当数组的下标。这就是批量处理数据的终极公式！', variant: 'flat' }
       }
     },
 
     /* ===== 8 练习1：遍历数组 ===== */
     {
       id: 8, type: "level-map", title: "课堂练习1：遍历数组", subtitle: "输入 5 个数，再原样输出", chapterTag: "第 7 讲 · 实战演练",
-      data: { question: { title: "题干", desc: "定义大小为 5 的数组，用循环读入 5 个数，然后再用循环输出这 5 个数。<br>输入样例：<code>1 2 3 4 5</code>　输出样例：<code>1 2 3 4 5</code>", timer: "⏱ 限时 5 分钟" }, hints: ["定义 <code>int a[5];</code>", "用 <code>for</code> 循环控制下标", "注意下标从 0 开始"], answer: { codeFile: "codes/lesson-07/array-loop.cpp", snippet: "main" }, analysis: { title: "📖 解析", desc: "这题简直是刚才演示代码的翻版，只要记住 <code>i</code> 从 0 循环到 4 即可。" } }
+      data: { question: { title: "题干", desc: "定义大小为 5 的数组，用循环读入 5 个数，然后再用循环输出这 5 个数。<br>输入样例：<code>1 2 3 4 5</code>　输出样例：<code>1 2 3 4 5</code>", timer: "⏱ 限时 5 分钟" }, hints: ["定义 <code>int a[5];</code>", "用 <code>for</code> 循环控制下标", "注意下标从 0 开始"], answer: { codeFile: "codes/lesson-07/array-loop.cpp", snippet: "main" }, analysis: { title: "📖 解析", desc: "记住：循环从 0 开始，到 n-1 结束。这题就是刚才动画的翻版。" } }
     },
 
-    /* ===== 9 冲突：越界的灾难（紧接练习1的反面） ===== */
+    /* ===== 9 冲突：越界的灾难 ===== */
     {
       id: 9, type: "code-walkthrough", title: "反面教材：数组越界", subtitle: "多写了等号会怎样？", chapterTag: "第 7 讲 · 概念理解",
       data: { 
@@ -89,27 +115,39 @@ export default {
       }
     },
 
-    /* ===== 10 打擂台求最大值 ===== */
+    /* ===== 10 经典算法：求最大值的下标 ===== */
     {
-      id: 10, type: "code-split", title: "打擂台求最大值", subtitle: "数组 + 循环的黄金组合",
-      data: { 
-        intro: "📖 既然我们已经能熟练读写数组了，来挑战个经典算法：找最大值。<br><b>打擂台</b>：先让第一个人当擂主，后面的人依次来挑战，谁大谁当新擂主。", 
-        codeFile: "codes/lesson-07/max.cpp", 
-        snippet: "main", 
-        annotations: [ 
-          { line: 8, title: "int a[100];", desc: "开一个足够大的数组" }, 
-          { line: 9, title: "for (int i = 0; i &lt; n; i++)", desc: "从 0 到 n-1 读入数据" }, 
-          { line: 10, title: "int max_val = a[0];", desc: "第 0 个人先站上擂台" }, 
-          { line: 11, title: "if (a[i] &gt; max_val)", desc: "如果挑战者比擂主大，换擂主" } 
-        ], 
-        output: "（输入 5 个数：3 9 2 7 5）\n9" 
+      id: 10, type: "step-variables", title: "进阶：擂台比武", subtitle: "找出最大值和它的位置", chapterTag: "第 7 讲 · 概念理解",
+      data: {
+        intro: "<b>题目：输入 5 个数（3 8 2 9 5），找出最大值和它所在的位置（下标）。</b><br>规则：第 0 个人先当擂主。后面的人依次挑战，如果比擂主大，就换他当新擂主，并记下他的编号。",
+        
+        containers: [
+          { id: "max_val", label: "当前擂主 (max_val)", theme: "accent", op: "" },
+          { id: "max_idx", label: "擂主编号 (max_idx)", theme: "primary" }
+        ],
+        
+        steps: [
+          { max_val: "3", max_idx: "0", note: "a[0] = 3 先站上擂台。目前最大值是 3，下标是 0。" },
+          { max_val: "3", max_idx: "0", source: { text: "8", color: "blue", shape: "square" }, note: "挑战者 a[1] = 8 来了。<br>发现 8 > 3！" },
+          { max_val: "8", max_idx: "1", updated: ["max_val", "max_idx"], note: "8 打败了 3，成为新擂主！<br>更新最大值 max_val = 8，更新下标 max_idx = 1。" },
+          { max_val: "8", max_idx: "1", source: { text: "2", color: "blue", shape: "square" }, note: "挑战者 a[2] = 2 来了。<br>2 不大于 8，挑战失败，守擂成功。" },
+          { max_val: "8", max_idx: "1", source: { text: "9", color: "blue", shape: "square" }, note: "挑战者 a[3] = 9 来了。<br>发现 9 > 8！" },
+          { max_val: "9", max_idx: "3", updated: ["max_val", "max_idx"], note: "9 打败了 8，成为新擂主！<br>更新最大值 max_val = 9，更新下标 max_idx = 3。" },
+          { max_val: "9", max_idx: "3", source: { text: "5", color: "blue", shape: "square" }, note: "最后一个挑战者 a[4] = 5。<br>5 不大于 9，守擂成功。" },
+          { max_val: "9", max_idx: "3", note: "所有数字遍历完毕，最终结果：最大值 9，下标 3。" }
+        ]
       }
     },
 
-    /* ===== 11 练习2：找最大值 ===== */
+    /* ===== 11 练习2：找最大值下标 ===== */
     {
-      id: 11, type: "level-map", title: "课堂练习2：找最大值", subtitle: "打擂台算法", chapterTag: "第 7 讲 · 实战演练",
-      data: { question: { title: "题干", desc: "输入一个整数 n，再输入 n 个整数，输出其中的最大值。", timer: "⏱ 限时 6 分钟" }, hints: ["用变量 <code>max_val</code> 记录最大值", "初始值设为 <code>a[0]</code>，不要设为 0", "遍历后面的数，不断更新 max_val"], answer: { codeFile: "codes/lesson-07/max.cpp", snippet: "main" }, analysis: { title: "📖 解析", desc: "为什么 <code>max_val</code> 初始化为 <code>a[0]</code>？<br>如果初始化为 0，当输入的数组全是负数（如 -5 -2 -9）时，最大值会错误地输出 0。" } }
+      id: 11, type: "level-map", title: "课堂练习2：找最大值下标", subtitle: "在原代码上只加两行", chapterTag: "第 7 讲 · 实战演练",
+      data: { 
+        question: { title: "题干", desc: "输入 n 个数，输出其中<b>最大值第一次出现的下标</b>（下标从 0 开始）。<br>输入样例：<code>5 \n 3 9 2 9 5</code>　输出样例：<code>1</code>", timer: "⏱ 限时 5 分钟" }, 
+        hints: ["复用刚才读入数据的 for 循环", "新增 <code>max_val</code> 记录最大值，<code>max_idx</code> 记录下标", "找到更大的数时，两个变量一起更新"], 
+        answer: { codeFile: "codes/lesson-07/max-index.cpp", snippet: "main" }, 
+        analysis: { title: "📖 解析", desc: "这道题只比第一题多了两个变量。<br>为什么不写 <code>if (a[i] &gt;= max_val)</code>？因为题目要求输出“第一次出现”的下标，所以碰到相等的就不更新了。" } 
+      }
     },
 
     /* ===== 12 冲突②：黑窗口一闪而过 ===== */
@@ -117,20 +155,8 @@ export default {
       id: 12, type: "pitfall", title: "机房最绝望的报错：黑窗口一闪而过", subtitle: "为什么会栈溢出？", chapterTag: "第 7 讲 · 概念理解",
       data: {
         intro: "刚才打擂台时，我们开的是 <code>int a[100]</code>。但真实竞赛题里数据量往往很大。<br>比如题目要求输入 100000 个数据，你顺手在 <code>main</code> 函数里写了 <code>int a[100000];</code>。<br>结果按下运行键，<b>黑窗口竟然直接闪退，什么也不输出！</b>这是为什么？",
-        cases: [
-          { 
-            icon: "💥", 
-            scene: "在 main 里面开大数组：<br><code>int a[100000];</code>", 
-            what: "程序编译成功，但运行直接闪退，没有任何输出，也没有报错提示。", 
-            why: "因为 <code>main</code> 函数的内存（栈）很小，只有几兆。你一口气要了 10 万个座位，栈装不下，直接爆了（栈溢出）。", 
-            fix: "把大数组写在 <code>main</code> 的外面（变成全局变量）。" 
-          }
-        ],
-        extra: {
-          title: "💀 知识扩展 · 瘫痪半个美国的“莫里斯蠕虫”",
-          desc: '<div><b>1988 年</b>，康奈尔大学 23 岁的研究生罗伯特·莫里斯，写了一个只有 <b>99 行</b> 的小代码。</div><div>他利用了当时系统的一个漏洞（<b>缓冲区溢出</b>）：就像系统准备了一个小水桶（数组），他硬生生往里倒了一吨水。多出来的数据覆盖了系统的控制指令，导致程序完全失控，开始疯狂自我复制。</div><div>短短几小时内，全美 10% 的电脑（约 6000 台）瘫痪，损失数千万美元。他也成了美国历史上第一个因黑客行为被联邦定罪的人。</div><div><b>💡 极客反转</b>：但你知道吗？这位老哥后来成为了 <b>MIT（麻省理工学院）的教授</b>，还获得了计算机界的“麦克阿瑟天才奖”。<br><br><b>这就是底层程序的威力——它既能毁灭网络，也能造就天才。</b></div>',
-          variant: "card-primary",
-        },
+        cases: [ { icon: "💥", scene: "在 main 里面开大数组：<br><code>int a[100000];</code>", what: "程序编译成功，但运行直接闪退，没有任何输出，也没有报错提示。", why: "因为 <code>main</code> 函数的内存（栈）很小，只有几兆。你一口气要了 10 万个座位，栈装不下，直接爆了（栈溢出）。", fix: "把大数组写在 <code>main</code> 的外面（变成全局变量）。" } ],
+        extra: { title: "💀 知识扩展 · 瘫痪半个美国的“莫里斯蠕虫”", desc: '<div><b>1988 年</b>，康奈尔大学 23 岁的研究生罗伯特·莫里斯，写了一个只有 <b>99 行</b> 的小代码。</div><div>他利用了当时系统的一个漏洞（<b>缓冲区溢出</b>）。短短几小时内，全美 10% 的电脑（约 6000 台）瘫痪，损失数千万美元。他也成了美国历史上第一个因黑客行为被联邦定罪的人。</div><div><b>💡 极客反转</b>：但你知道吗？这位老哥后来成为了 <b>MIT（麻省理工学院）的教授</b>，还获得了计算机界的“麦克阿瑟天才奖”。<br><br><b>这就是底层程序的威力。</b></div>', variant: "card-primary" }
       }
     },
 
@@ -140,7 +166,7 @@ export default {
       data: { 
         intro: "📖 竞赛里经常说“把数组开到全局”。什么叫全局？其实很简单：<br><b>全局</b>：写在 <code>int main()</code> 的<b>大门外</b>。<br><b>局部</b>：写在 <code>int main()</code> 的<b>屋子里</b>。<br>看下面这段真实的代码结构：", 
         codeFile: "codes/lesson-07/global-vs-local.cpp", 
-        snippet: "main", 
+        // 去掉 snippet，展示全量代码
         annotations: [ 
           { line: 5, title: "int a[100000];", desc: "<b>全局变量</b>：写在最外面。空间极大，装 10 万个数据毫无压力。" }, 
           { line: 9, title: "int b[10];", desc: "<b>局部变量</b>：写在 main 里面。空间很小，只适合装小数据。" } 
@@ -150,60 +176,41 @@ export default {
       }
     },
 
-    /* ===== 14 练习3：逆序输出 ===== */
+    /* ===== 14 举一反三：逆序输出 ===== */
     {
-      id: 14, type: "level-map", title: "课堂练习3：逆序输出", subtitle: "正着存，倒着取", chapterTag: "第 7 讲 · 实战演练",
+      id: 14, type: "code-walkthrough", title: "举一反三：逆序输出", subtitle: "只要改一下循环三要素", chapterTag: "第 7 讲 · 概念理解",
       data: { 
-        question: { title: "题干", desc: "输入 n 个数，将它们逆序输出。<br>输入样例：<code>5\n1 2 3 4 5</code>　输出样例：<code>5 4 3 2 1</code>", timer: "⏱ 限时 6 分钟" }, 
-        hints: ["数组必须定义在 main 外面的全局", "正序读入", "逆序输出"], 
-        
+        intro: "📖 如果我们要把刚才存进去的数据倒着打印出来，该怎么做？<br>其实，我们连数据都不用动，<b>只要让 for 循环倒着跑就行了！</b>", 
+        codeFile: "codes/lesson-07/reverse.cpp", 
+        snippet: "main",
         steps: [
           {
-            title: "思路 1：正着存进去",
-            desc: "用常规的 for 循环，从 0 循环到 n-1，把读入的数据挨个存进数组。",
-            highlightLines: [11, 12, 13],
-            hiddenLines: [16, 17, 18],
-            placeholder: "    // 思考：接下来怎么倒着取？"
+            title: "1. 正常正着存",
+            line: 9,
+            hiddenLines: [13, 14, 15],
+            placeholder: "    // 思考：怎么倒着取？",
+            note: "第一步：还是原来那套，用 <code>i=0 到 n-1</code> 正着把数据存进去。"
           },
           {
-            title: "思路 2：倒着取出来",
-            desc: "下标从 n-1 开始，一直减小到 0（注意条件是 i >= 0）。",
-            highlightLines: [16, 17, 18],
-            hiddenLines: []
+            title: "2. 倒着取出来",
+            line: 13,
+            hiddenLines: [],
+            note: "第二步：只改三个地方！<br>① 初始值变 <code>i = n - 1</code><br>② 条件变 <code>i &gt;= 0</code><br>③ 步长变 <code>i--</code><br>这样下标就倒着跑了。"
           }
         ],
-        
-        answer: { codeFile: "codes/lesson-07/reverse.cpp", snippet: "main" }, 
-        analysis: { title: "📖 解析", desc: "正着存进去，倒着取出来。<br>注意：数组定义在了 main 外面，防止 n 很大时导致程序崩溃。" } 
+        output: "（输入 5 个数：1 2 3 4 5）\n5 4 3 2 1"
       }
     },
 
-    /* ===== 15 思维拓展：计数数组 ===== */
+    /* ===== 15 初赛小知识 ===== */
     {
-      id: 15, type: "code-split", title: "思维拓展：计数数组", subtitle: "把数值当成下标", 
-      data: { 
-        intro: "📖 如果给你一堆 0~9 之间的数字，让你统计每个数字出现了几次，怎么做？<br>高级玩法：把数字本身当作<b>数组的下标</b>。", 
-        codeFile: "codes/lesson-07/count.cpp", 
-        snippet: "main", 
-        annotations: [ 
-          { line: 6, title: "int count[10] = {0};", desc: "开一个大小为 10 的桶，并且全部清零" }, 
-          { line: 9, title: "cin >> x;", desc: "读入一个数字，假设 x = 3" }, 
-          { line: 10, title: "count[x]++;", desc: "把 3 当作下标，<code>count[3]</code> 的数量加 1" } 
-        ], 
-        output: "（输入：1 3 1 2 1）\n1出现了3次\n2出现了1次\n3出现了1次", 
-        extra: { title: "💡 知识扩展 · 热搜榜是怎么算出来的？", desc: '<div>你看微博或抖音的“热搜榜”，它是怎么知道“今天什么词被搜得最多”的？</div><div>本质上，它就是开了一个巨大的「计数数组」。</div><div>每当你搜索一次，程序就把那个词对应的计数 <code>+1</code>。<br>最后按计数值从大到小排个序，这就是热搜榜！<br><br>这也是后面学习排序算法（桶排序）的基石。</div>', variant: "card-primary" } 
-      }
-    },
-
-    /* ===== 16 初赛小知识 ===== */
-    {
-      id: 16, type: "grid", title: "初赛小知识：数组内存", subtitle: "CSP-J/S 初赛必考", chapterTag: "第 7 讲 · 初赛渗透",
+      id: 15, type: "grid", title: "初赛小知识：数组内存", subtitle: "CSP-J/S 初赛必考", chapterTag: "第 7 讲 · 初赛渗透",
       data: { cards: [ { icon: "📦", title: "连续存储", desc: "数组元素在内存中是<b>连续</b>存放的。<br>这是数组能通过下标瞬间找到元素的原因。" }, { icon: "💾", title: "计算占用", desc: "如果定义 <code>int a[100];</code><br>占用内存 = 100 × 4 = <b>400 字节</b>。<br>如果定义 <code>char a[100];</code> 则是 100 字节。" }, { icon: "⚠️", title: "越界后果", desc: "C++ 不会自动检查是否越界。<br>越界可能会覆盖其他变量，或者导致运行错误（RE）。" } ] }
     },
 
-    /* ===== 17 课堂小测 ===== */
+    /* ===== 16 课堂小测 ===== */
     {
-      id: 17, type: "quiz", title: "课堂小测", subtitle: "数组基础与越界", chapterTag: "第 7 讲 · 课堂小测",
+      id: 16, type: "quiz", title: "课堂小测", subtitle: "数组基础与越界", chapterTag: "第 7 讲 · 课堂小测",
       data: { 
         questions: [ 
           { id: 1, type: "single", difficulty: 2, source: "CSP-J 初赛真题练习 · 数组", optionLayout: "horizontal", question: "定义 <code>int a[10];</code> 后，合法的下标范围是？", options: [ { label: "A", text: "1 到 10" }, { label: "B", text: "0 到 10" }, { label: "C", text: "0 到 9", correct: true }, { label: "D", text: "1 到 9" } ], analysis: '大小为 10 的数组，下标从 0 开始，最大下标是 10-1=9。' }, 
@@ -214,47 +221,34 @@ export default {
       }
     },
 
-    /* ===== 18 今日总结 ===== */
+    /* ===== 17 今日总结 ===== */
     {
-      id: 18, type: "quote", title: "今日总结", subtitle: "今天我们学会了",
+      id: 17, type: "quote", title: "今日总结", subtitle: "今天我们学会了",
       data: { text: "下标从 0 开始，大数组开在门外。", author: "—— 数组第一课口诀", points: [ "数组是内存中一段连续的空间", "下标从 0 开始，到 n-1 结束", "配合循环可以批量处理数据", "打擂台算法可以求最值", "大数组一定要开在 main 外面（全局变量）" ], highlight: { title: "📌 关键口诀", desc: "数组是个大平层，下标从 0 要记清；大小是 n 取到 n-1，越界崩盘两行泪；大数组，放门外，全局变量救你命。" } }
     },
 
-    /* ===== 19 课后作业 ===== */
+    /* ===== 18 课后作业 ===== */
     {
-      id: 19, type: "grid", title: "课后作业 · OJ 实战", subtitle: "打开洛谷，完成以下 3 道题",
+      id: 18, type: "grid", title: "课后作业 · OJ 实战", subtitle: "打开洛谷，完成以下 3 道题",
       data: { cards: [ { icon: "🟢", title: "基础 1 · P1428", link: "https://www.luogu.com.cn/problem/P1428", desc: "<b>小鱼比可爱</b><br>考察：数组遍历<br>难度：★★" }, { icon: "🟢", title: "基础 2 · P1046", link: "https://www.luogu.com.cn/problem/P1046", desc: "<b>陶陶摘苹果</b><br>考察：数组与循环<br>难度：★★" }, { icon: "🔴", title: "挑战 · P2911", link: "https://www.luogu.com.cn/problem/P2911", desc: "<b>牛式</b><br>考察：计数数组思想<br>难度：★★★" } ] }
     },
 
-    /* ===== 20 下节预告 ===== */
+    /* ===== 19 下节预告 ===== */
     {
-      id: 20, type: "radial", title: "下节预告", subtitle: "第 8 讲 · 字符串基础",
+      id: 19, type: "radial", title: "下节预告", subtitle: "第 8 讲 · 字符串基础",
       data: { center: "字符串", items: [ { text: "字符数组" }, { text: "读入与遍历" }, { text: "统计与回文" }, { text: "常用函数" } ] }
     },
 
-    /* ===== 21 答疑时间 ===== */
+    /* ===== 20 答疑与单词 ===== */
     {
-      id: 21, type: "grid", title: "答疑时间", subtitle: "常见问题 FAQ", chapterTag: "第 7 讲 · 答疑",
-      data: { cards: [ { icon: "❓", title: "为什么下标是 0？", desc: "底层原因是内存偏移量，计算机从 0 开始数最快。" }, { icon: "💥", title: "闪退怎么办？", desc: "检查大数组是不是开在 main 里面了，移到外面即可。" }, { icon: "🗑️", title: "没赋值时里面是啥？", desc: "如果是局部数组，里面是随机的垃圾值。一定要初始化！" } ] }
+      id: 20, type: "grid", title: "答疑与单词", subtitle: "解决疑问，积累词汇", chapterTag: "第 7 讲 · 复习",
+      data: { cards: [ { icon: "❓", title: "为什么下标是 0？", desc: "底层原因是内存偏移量，计算机从 0 开始数最快。" }, { icon: "💥", title: "闪退怎么办？", desc: "检查大数组是不是开在 main 里面了，移到外面即可。" }, { icon: "🗑️", title: "没赋值时里面是啥？", desc: "如果是局部数组，里面是随机的垃圾值。一定要初始化！" }, { icon: "📖", title: "本讲单词", desc: "<b>array</b>：数组<br><b>index</b>：下标<br><b>element</b>：元素<br><b>out of bounds</b>：越界" } ] }
     },
 
-    /* ===== 22 本讲英文单词 ===== */
+    /* ===== 21 结束页 ===== */
     {
-      id: 22, type: "glossary", title: "本讲英文单词", subtitle: "记牢拼写，理解原意", chapterTag: "第 7 讲 · 复习",
-      data: { words: [ { word: "array", cn: "数组", pron: "/əˈreɪ/", origin: "英文原意“阵列”", category: "概念" }, { word: "index", cn: "下标、索引", pron: "/ˈɪndeks/", origin: "英文原意“指示器”", category: "概念" }, { word: "element", cn: "元素", pron: "/ˈelɪmənt/", origin: "英文原意“要素”", category: "概念" }, { word: "out of bounds", cn: "越界", pron: "/aʊt əv baʊndz/", origin: "超出边界", category: "概念" } ] }
-    },
-
-    /* ===== 23 知识清单 & 结束页 ===== */
-    {
-      id: 23, type: "ending", title: "第七讲结束", subtitle: "你的程序，从此能装下千军万马", chapterTag: false,
-      data: { 
-        slogan: "科学教育 · 创新课程 | 像科学家一样思考，像工程师一样解决问题",
-        extra: {
-          title: "🌟 批量的力量",
-          desc: "从只能存一个数，到能存成千上万个数据，你的程序内存变大了。<br><br>但现在的数组只能装数字。<br>如果我们想存一句话、一个名字呢？<br><br>下一讲，我们将学习一种特殊的数组——<b>字符串</b>。看看计算机是如何处理人类语言的。<br><br>📌 <b>行动号召</b>：去洛谷刷完今天的 3 道题，重点体会“下标从 0 开始”。下节课见！",
-          variant: "card-glow"
-        }
-      }
+      id: 21, type: "ending", title: "第七讲结束", subtitle: "你的程序，从此能装下千军万马", chapterTag: false,
+      data: { slogan: "科学教育 · 创新课程 | 像科学家一样思考，像工程师一样解决问题", extra: { title: "🌟 批量的力量", desc: "从只能存一个数，到能存成千上万个数据，你的程序内存变大了。<br><br>但现在的数组只能装数字。<br>如果我们想存一句话、一个名字呢？<br><br>下一讲，我们将学习一种特殊的数组——<b>字符串</b>。看看计算机是如何处理人类语言的。", variant: "card-glow" } }
     },
   ],
 };

@@ -1,7 +1,7 @@
 export default {
   title: "第 5 讲 多分支与 switch",
   subtitle: "让判断更加精准",
-  total: 22,
+  total: 21,
   category: "语法与基础算法",
   slides: [
     /* ===== 1 封面 ===== */
@@ -125,7 +125,7 @@ export default {
           {
             title: "代码骨架",
             icon: "💻",
-            codeFile: "codes/lesson-05/switch-day.cpp",
+            codeFile: "codes/lesson-05/switch-penetration.cpp",
             snippet: "main"
           },
           {
@@ -192,41 +192,57 @@ export default {
       }
     },
 
-    /* ===== 12 练习2：工作日与休息日 ===== */
+    /* ===== 12 练习2：简易计算器（压轴大戏） ===== */
     {
-      id: 12, type: "level-map", title: "课堂练习2：工作日与休息日", subtitle: "巧用 switch 穿透与排版", chapterTag: "第 5 讲 · 实战演练",
+      id: 12, type: "level-map", title: "课堂练习2：简易计算器", subtitle: "综合运用 switch 和 if", chapterTag: "第 5 讲 · 实战演练",
       data: { 
         question: { 
           title: "题干", 
-          desc: "输入数字（1—7），如果对应的是周一到周五，输出 <code>工作日</code>；如果是周六或周日，输出 <code>休息日</code>。<br>输入样例：<code>3</code>　输出样例：<code>工作日</code>", 
-          timer: "⏱ 限时 5 分钟" 
+          desc: "输入一个简单算式（如 <code>3 + 5</code>），输出计算结果。<br>运算符包含 <code>+ - * /</code>。<br>如果除数为 0，输出 <code>Divided by zero!</code>。<br>输入样例：<code>10 / 2</code>　输出样例：<code>5</code>", 
+          timer: "⏱ 限时 10 分钟" 
         }, 
         hints: [
-          "不要写 7 个 <code>cout</code>！利用刚刚学过的 <b>case 穿透</b>", 
-          "连续的 case 可以共用一段代码和 break", 
-          "注意观察连续 case 在同一行的排版技巧"
+          "读入格式是：<code>cin >> a >> op >> b;</code>，其中 op 是 char 类型", 
+          "对 <code>op</code> 进行 switch 判断", 
+          "在除号 <code>/</code> 的 case 里，还要嵌套一个 if 判断分母是否为 0", 
+          "不要忘记 break"
         ], 
         
+        // 核心：分步展示，降低难度
         steps: [
           {
-            title: "思路 1：基础穿透（6 和 7）",
-            desc: "周六和周日都是休息日。<br>我们可以在 <code>case 6:</code> 的后面不写任何代码和 break，让它直接穿透到 <code>case 7:</code>，共用下面的输出。",
-            highlightLines: [13, 14, 15, 16], // 高亮 6 和 7 的部分
-            hiddenLines: [10, 11, 12], // 隐藏 1 到 5 的部分
-            placeholder: "        // 1 到 5 的代码还没写..."
+            title: "思路 1：输入三个东西",
+            desc: "先定义两个整数 <code>a</code> 和 <code>b</code>，再定义一个字符 <code>op</code> 存运算符。<br>用 <code>cin</code> 把它们一次性读进来。",
+            highlightLines: [6, 7, 8],
+            hiddenLines: [10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25],
+            placeholder: "    // 接下来用 switch 分拣运算符..."
           },
           {
-            title: "思路 2：优雅排版（1 到 5）",
-            desc: "既然 1 到 5 都输出“工作日”，我们可以把 5 个 case 全挤在同一行。<br>只要不写 break，它们最终都会顺延执行第 11 行的输出语句。这样排版非常紧凑！",
-            highlightLines: [10, 11, 12], // 高亮 1 到 5 的部分
-            hiddenLines: [] // 全部显示
+            title: "思路 2：加减乘的直接计算",
+            desc: "对 <code>op</code> 进行 switch。<code>case '+':</code> 直接把 <code>a + b</code> 输出，然后 break。<br>减法和乘法同理。",
+            highlightLines: [10, 11, 12, 13, 14, 15, 16, 17],
+            hiddenLines: [18, 19, 20, 21, 22, 23, 24, 25],
+            placeholder: "        // 除法要小心，还得考虑除数为 0..."
+          },
+          {
+            title: "思路 3：除法的防御",
+            desc: "除法最特殊，因为除数不能为 0。<br>所以在 <code>case '/':</code> 里面，要嵌套一个 <code>if</code> 语句。",
+            highlightLines: [18, 19, 20, 21, 22, 23, 24],
+            hiddenLines: [25, 26, 27],
+            placeholder: "        // 如果输入了不认识的符号呢？"
+          },
+          {
+            title: "思路 4：非法兜底",
+            desc: "最后加上 <code>default</code>，处理用户输入了非法运算符（比如输入了 `$`）的情况。",
+            highlightLines: [25, 26],
+            hiddenLines: []
           }
         ],
 
-        answer: { codeFile: "codes/lesson-05/switch-workday.cpp", snippet: "main" }, 
+        answer: { codeFile: "codes/lesson-05/calculator.cpp", snippet: "main" }, 
         analysis: { 
           title: "📖 解析", 
-          desc: "如果不用穿透，你需要写 5 遍 <code>case 1: cout &lt;&lt; \"工作日\"; break;</code>。<br>利用穿透并排在同一行，代码瞬间瘦身。<br><b>注意</b>：虽然 <code>case 1:</code> 到 <code>case 5:</code> 写在一起，但它们最后只需要保留一个 <code>break;</code> 就够了。" 
+          desc: "这道题完美结合了 <code>char</code> 输入、<code>switch</code> 选择、以及 <code>switch</code> 内部嵌套 <code>if</code> 判断。<br><b>注意：</b>在 <code>case '/'</code> 里，如果 b 为 0，我们输出错误提示后直接 break，不需要再输出结果。" 
         } 
       }
     },
@@ -247,20 +263,9 @@ export default {
       }
     },
 
-    /* ===== 14 练习3：综合实战 简易计算器 ===== */
+    /* ===== 14 初赛渗透 ===== */
     {
-      id: 14, type: "level-map", title: "课堂练习3：简易计算器", subtitle: "综合运用 switch 和 if", chapterTag: "第 5 讲 · 实战演练",
-      data: { 
-        question: { title: "题干", desc: "输入一个简单算式（如 <code>3 + 5</code>），输出计算结果。<br>运算符包含 <code>+ - * /</code>。<br>如果除数为 0，输出 <code>Divided by zero!</code>。<br>输入样例：<code>10 / 2</code>　输出样例：<code>5</code>", timer: "⏱ 限时 8 分钟" }, 
-        hints: ["读入格式是：<code>cin >> a >> op >> b;</code>，其中 op 是 char 类型", "对 <code>op</code> 进行 switch 判断", "在除号 <code>/</code> 的 case 里，还要嵌套一个 if 判断分母是否为 0", "不要忘记 break"], 
-        answer: { codeFile: "codes/lesson-05/switch-calc.cpp", snippet: "main" }, 
-        analysis: { title: "📖 解析", desc: "这道题完美结合了 char 输入、switch 选择、以及 switch 内部嵌套 if 判断。" } 
-      }
-    },
-
-    /* ===== 15 初赛渗透 ===== */
-    {
-      id: 15, type: "grid", title: "初赛小知识：switch 考点", subtitle: "CSP-J/S 初赛必考", chapterTag: "第 5 讲 · 初赛渗透",
+      id: 14, type: "grid", title: "初赛小知识：switch 考点", subtitle: "CSP-J/S 初赛必考", chapterTag: "第 5 讲 · 初赛渗透",
       data: {
         cards: [
           { icon: "⚠️", title: "参数限制", desc: "switch 括号里的变量，只能是<b>整数</b>或<b>字符</b>。<br>不能用 double 或 string。" },
@@ -271,9 +276,9 @@ export default {
       }
     },
 
-    /* ===== 16 课堂小测 ===== */
+    /* ===== 15 课堂小测 ===== */
     {
-      id: 16, type: "quiz", title: "课堂小测", subtitle: "多分支与 switch", chapterTag: "第 5 讲 · 课堂小测",
+      id: 15, type: "quiz", title: "课堂小测", subtitle: "多分支与 switch", chapterTag: "第 5 讲 · 课堂小测",
       data: { 
         questions: [ 
           { id: 1, type: "single", difficulty: 2, source: "CSP-J 真题", optionLayout: "horizontal", question: "在 if-else if 语句中，如果第一个条件成立，后面的 else if 还会进行判断吗？", options: [ { label: "A", text: "会" }, { label: "B", text: "不会", correct: true } ], analysis: "一旦前面命中，后面的条件会被直接跳过，不再判断。" },
@@ -284,9 +289,9 @@ export default {
       }
     },
 
-    /* ===== 17 今日总结 ===== */
+    /* ===== 16 今日总结 ===== */
     {
-      id: 17, type: "grid", title: "第 5 讲 · 今日总结", subtitle: "一页看完本讲所有重点", chapterTag: "第 5 讲 · 复习",
+      id: 16, type: "grid", title: "第 5 讲 · 今日总结", subtitle: "一页看完本讲所有重点", chapterTag: "第 5 讲 · 复习",
       data: {
         cards: [
           { icon: "🪜", title: "if-else if", desc: "<b>语法</b>：从上往下依次判断<br><b>特点</b>：一旦命中，后面全停<br><b>铁律</b>：范围窄的放前面<br><b>陷阱</b>：>= 60 写在 >= 90 前必错" },
@@ -297,21 +302,21 @@ export default {
       },
     },
 
-    /* ===== 18 课后作业 ===== */
+    /* ===== 17 课后作业 ===== */
     {
-      id: 18, type: "grid", title: "课后作业 · OJ 实战", subtitle: "打开洛谷，完成以下 3 道题", chapterTag: "第 5 讲 · 实战",
+      id: 17, type: "grid", title: "课后作业 · OJ 实战", subtitle: "打开洛谷，完成以下 3 道题", chapterTag: "第 5 讲 · 实战",
       data: { 
         cards: [ 
           { icon: "🟢", title: "基础 1 · P5713", link: "https://www.luogu.com.cn/problem/P5713", desc: "<b>洛谷团队系统</b><br>考察：if-else 基础<br>难度：★" }, 
-          { icon: "🟢", title: "基础 2 · P5716", link: "https://www.luogu.com.cn/problem/P5716", desc: "<b>月份天数</b><br>考察：switch 穿透<br>难度：★★" }, 
+          { icon: "🟢", title: "基础 2 · P5716", link: "https://www.luogu.com.cn/problem/P5716", desc: "<b>月份天数</b><br>考察：switch 穿透排版<br>难度：★★" }, 
           { icon: "🔴", title: "挑战 · P1422", link: "https://www.luogu.com.cn/problem/P1422", desc: "<b>小玉家的电费</b><br>考察：多分支阶梯计价<br>难度：★★" } 
         ] 
       }
     },
 
-    /* ===== 19 答疑时间 ===== */
+    /* ===== 18 答疑时间 ===== */
     {
-      id: 19, type: "grid", title: "答疑时间", subtitle: "常见问题 FAQ", chapterTag: "第 5 讲 · 答疑",
+      id: 18, type: "grid", title: "答疑时间", subtitle: "常见问题 FAQ", chapterTag: "第 5 讲 · 答疑",
       data: { 
         cards: [ 
           { icon: "📮", title: "switch 和 if 怎么选？", desc: "判断<b>范围</b>（如分数段）用 <code>if</code>。<br>判断<b>固定值</b>（如星期几）用 <code>switch</code>。" }, 
@@ -322,9 +327,9 @@ export default {
       }
     },
 
-    /* ===== 20 本讲英文单词 ===== */
+    /* ===== 19 本讲英文单词 ===== */
     {
-      id: 20, type: "glossary", title: "本讲英文单词", subtitle: "记牢拼写，理解原意", chapterTag: "第 5 讲 · 复习",
+      id: 19, type: "glossary", title: "本讲英文单词", subtitle: "记牢拼写，理解原意", chapterTag: "第 5 讲 · 复习",
       data: {
         words: [
           { word: "switch", cn: "开关 / 分拣", pron: "/swɪtʃ/", origin: '英文原意"开关"', category: "关键字" },
@@ -337,15 +342,15 @@ export default {
       }
     },
 
-    /* ===== 21 下节预告 ===== */
+    /* ===== 20 下节预告 ===== */
     {
-      id: 21, type: "radial", title: "下节预告", subtitle: "第 6 讲 · 循环结构",
+      id: 20, type: "radial", title: "下节预告", subtitle: "第 6 讲 · 循环结构",
       data: { center: "循环结构", items: [ { text: "for 循环" }, { text: "while 循环" }, { text: "自增自减 i++" }, { text: "死循环急救" } ] }
     },
 
-    /* ===== 22 结束页 ===== */
+    /* ===== 21 结束页 ===== */
     {
-      id: 22, type: "ending", title: "第五讲结束", subtitle: "你的程序，逻辑更加缜密了", chapterTag: false,
+      id: 21, type: "ending", title: "第五讲结束", subtitle: "你的程序，逻辑更加缜密了", chapterTag: false,
       data: { slogan: "科学教育 · 创新课程", extra: { title: "🌟 下一站：重复的力量", desc: "今天你掌握了组合条件与分拣机，程序的判断力已经拉满。<br><br>但程序目前还是只能“执行一次”。如果让你算 1 加到 1 亿，你不可能写 1 亿行 if。<br>下一讲，我们将解锁编程中最核心的引擎——<b>循环</b>。<br>还有神秘的 `i++`，我们循环见！", variant: "card-glow" } }
     },
   ],

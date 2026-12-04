@@ -6,7 +6,7 @@
       :snippet="d.snippet"
       :density="d.density"
       :steps="steps"
-      :base-offset="1"
+      :start-offset="1"
     />
   </SlideShell>
 </template>
@@ -21,6 +21,5 @@ const props = defineProps({ slide: { type: Object, required: true } });
 const d = computed(() => props.slide.data || {});
 const steps = computed(() => d.value.steps || []);
 
-// 步数：代码(1) + 步骤(n) + extra(如果有)
 useSlideSteps(props, () => 1 + steps.value.length);
 </script>

@@ -1,11 +1,30 @@
 <template>
-  <div class="floating-tools" data-no-flip @pointerdown.stop @mousedown.stop @mouseup.stop>
-    <button class="dock-trigger" :class="{ 'is-active': isExpanded }" @click.stop="isExpanded = !isExpanded">
+  <div 
+    ref="toolRef"
+    class="floating-tools" 
+    :class="{ 
+      'near-right': isNearRight, 
+      'near-top': isNearTop 
+    }"
+    :style="{ left: `${x}px`, top: `${y}px` }"
+    data-no-flip 
+    @pointerdown.stop 
+    @mousedown.stop 
+    @mouseup.stop
+  >
+    <!-- 齿轮按钮：始终固定在外层容器坐标处 -->
+    <button 
+      class="dock-trigger" 
+      :class="{ 'is-active': isExpanded }" 
+      @pointerdown="startDrag"
+      @click="onTriggerClick"
+    >
       <Settings :size="22" class="gear-icon" />
     </button>
 
     <transition name="dock-fade">
-      <div v-if="isExpanded" class="dock-panel" @click.stop>
+      <!-- 面板：绝对定位悬浮，不影响齿轮位置 -->
+      <div v-if="isExpanded" class="dock-panel" @click.stop @pointerdown.stop>
         <!-- 代码沙盒 -->
         <button class="tool-btn" @click.stop="openSandbox">
           <Code2 :size="18" /> <span>代码沙盒</span>
@@ -65,7 +84,6 @@
   </Teleport>
   
   <Teleport to="body">
-    <!-- ⚡ 传入接收到的代码 -->
     <CodeSandboxWidget v-model="isSandboxOpen" :initial-code="sandboxInitCode" />
   </Teleport>
 </template>
@@ -76,19 +94,85 @@ import { Settings, Code2, Pencil, Type, SunMoon, Monitor } from 'lucide-vue-next
 import MarkerTool from './MarkerTool.vue';
 import CodeSandboxWidget from './CodeSandboxWidget.vue';
 
-const isExpanded = ref(false);
+// ============================================
+// 拖拽与边界位置计算
+// ============================================
+const toolRef = ref(null);
+// 初始位置设定在左下角
+const x = ref(24);
+const y = ref(window.innerHeight - 72); // 减去按钮高度，留出间隙
+const hasDragged = ref(false);
 
-// --- 代码沙盒 ---
+let startX = 0, startY = 0, initialX = 0, initialY = 0;
+
+function startDrag(e) {
+  if (e.button !== 0) return;
+  hasDragged.value = false;
+  startX = e.clientX;
+  startY = e.clientY;
+  initialX = x.value;
+  initialY = y.value;
+  
+  window.addEventListener('pointermove', onDragMove);
+  window.addEventListener('pointerup', stopDrag);
+}
+
+function onDragMove(e) {
+  const dx = e.clientX - startX;
+  const dy = e.clientY - startY;
+  
+  if (!hasDragged.value) {
+    if (Math.abs(dx) > 3 || Math.abs(dy) > 3) {
+      hasDragged.value = true;
+    }
+  }
+  
+  if (hasDragged.value) {
+    e.preventDefault();
+    let newX = initialX + dx;
+    let newY = initialY + dy;
+    
+    // 齿轮自身的边界保护 (宽高按 48 算)
+    const maxX = window.innerWidth - 48;
+    const maxY = window.innerHeight - 48;
+    x.value = Math.max(10, Math.min(newX, maxX));
+    y.value = Math.max(10, Math.min(newY, maxY));
+  }
+}
+
+function stopDrag() {
+  window.removeEventListener('pointermove', onDragMove);
+  window.removeEventListener('pointerup', stopDrag);
+}
+
+function onTriggerClick() {
+  if (hasDragged.value) return;
+  isExpanded.value = !isExpanded.value;
+}
+
+// ⚡ 核心逻辑：判断靠近屏幕哪侧，用于翻转面板
+const isNearRight = computed(() => {
+  // 如果距离右侧小于 200px（面板的宽度），则面板靠右对齐
+  return x.value > window.innerWidth - 200;
+});
+const isNearTop = computed(() => {
+  // 如果距离顶部小于 350px（面板的高度），则面板向下展开
+  return y.value < 350;
+});
+
+// ============================================
+// 业务逻辑
+// ============================================
+const isExpanded = ref(false);
 const isSandboxOpen = ref(false);
-const sandboxInitCode = ref(''); // 用来接收外部传进来的代码
+const sandboxInitCode = ref('');
 
 function openSandbox() {
-  sandboxInitCode.value = ''; // 如果是从菜单点开，清空代码，用默认模板
+  sandboxInitCode.value = '';
   isSandboxOpen.value = true;
   isExpanded.value = false;
 }
 
-// ⚡ 监听 CodeBlock 发出来的“一键演示”事件
 function handleOpenSandboxEvent(e) {
   if (e.detail && e.detail.code) {
     sandboxInitCode.value = e.detail.code;
@@ -105,13 +189,11 @@ onUnmounted(() => {
   window.removeEventListener('open-sandbox', handleOpenSandboxEvent);
 });
 
-// --- 画笔工具 ---
 const isDrawing = ref(false);
 const penColor = ref('#FF3B30');
 const markerRef = ref(null);
 const COLORS = ["#FF3B30", "#FFB400", "#00B42A", "#165DFF"];
 
-// --- 字号缩放 ---
 const SCALES = [
   { label: '小', value: 0.85 },
   { label: '正常', value: 1.0 },
@@ -129,19 +211,16 @@ const currentScaleLabel = computed(() => {
 function setFontScale(val) {
   currentScale.value = val;
   document.documentElement.style.setProperty('--font-scale', val);
-  // 只有缩放大于 1 时，才开启大屏防溢出模式（让卡片可滚动）
   document.body.classList.toggle('is-big-screen', val > 1);
   isFontMenuOpen.value = false;
 }
 
-// --- 高对比度 ---
 const isHighContrast = ref(false);
 function toggleContrast() {
   isHighContrast.value = !isHighContrast.value;
   document.documentElement.classList.toggle('high-contrast', isHighContrast.value);
 }
 
-// --- 全屏 ---
 function toggleFullscreen() {
   if (!document.fullscreenElement) {
     document.documentElement.requestFullscreen().catch(() => {});
@@ -152,26 +231,50 @@ function toggleFullscreen() {
 </script>
 
 <style scoped>
-/* 基础悬浮球与面板（保持不变） */
+/* 容器固定大小，仅用于定位齿轮 */
 .floating-tools {
-  position: fixed; bottom: 24px; left: 24px; z-index: 9999;
-  display: flex; flex-direction: column-reverse; align-items: flex-start; gap: 12px;
+  position: fixed; 
+  z-index: 9999;
+  width: 48px; 
+  height: 48px;
 }
+
+/* 齿轮按钮 */
 .dock-trigger {
   width: 48px; height: 48px; border-radius: 50%;
   background: rgba(255, 255, 255, 0.95); border: 1px solid var(--card-border);
   box-shadow: 0 4px 16px rgba(22, 93, 255, 0.2); color: var(--primary);
   display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.3s;
+  touch-action: none;
+  user-select: none;
 }
 .dock-trigger:hover { transform: scale(1.05); }
 .dock-trigger.is-active .gear-icon { transform: rotate(90deg); }
 .gear-icon { transition: transform 0.3s; }
 
+/* 面板：默认在齿轮上方，靠左对齐 */
 .dock-panel {
+  position: absolute;
+  bottom: 60px; 
+  left: 0;
   background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px);
   padding: 12px; border-radius: 12px; box-shadow: 0 8px 32px rgba(22, 93, 255, 0.15);
   border: 1px solid var(--card-border); display: flex; flex-direction: column; gap: 8px; min-width: 140px;
+  width: max-content;
 }
+
+/* 智能翻转：靠近右侧，面板靠右对齐 */
+.near-right .dock-panel {
+  left: auto;
+  right: 0;
+}
+
+/* 智能翻转：靠近顶部，面板向下弹出 */
+.near-top .dock-panel {
+  bottom: auto;
+  top: 60px;
+}
+
 .tool-btn {
   display: flex; align-items: center; gap: 10px; padding: 8px 12px; border: none; border-radius: 8px;
   background: transparent; color: var(--text-main); font-size: 14px; font-weight: 600; cursor: pointer; transition: background 0.2s;
@@ -182,12 +285,10 @@ function toggleFullscreen() {
 
 .divider { height: 1px; background: var(--card-border); margin: 4px 0; }
 
-/* 统一的子面板样式 */
 .sub-panel {
   display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 12px; background: var(--bg-soft); border-radius: 8px; margin-top: 4px;
 }
 
-/* 画笔专属 */
 .pen-colors { align-items: center; }
 .color-dot {
   width: 20px; height: 20px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; transition: transform 0.15s;
@@ -202,7 +303,6 @@ function toggleFullscreen() {
   border-radius: 4px; cursor: pointer; color: var(--text-dim); margin-left: auto;
 }
 
-/* 字号专属 */
 .font-scales {
   display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px;
 }
@@ -214,6 +314,10 @@ function toggleFullscreen() {
 .scale-btn:hover { border-color: var(--primary); }
 .scale-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
+/* 动画调整：向上、向下弹出时的位移 */
 .dock-fade-enter-active, .dock-fade-leave-active { transition: all 0.2s ease; }
 .dock-fade-enter-from, .dock-fade-leave-to { opacity: 0; transform: translateY(10px) scale(0.95); }
+
+.near-top .dock-fade-enter-from, 
+.near-top .dock-fade-leave-to { transform: translateY(-10px) scale(0.95); }
 </style>

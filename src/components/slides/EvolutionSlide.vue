@@ -4,7 +4,7 @@
       :code-file="slide.data.codeFile"
       :snippet="slide.data.snippet"
       :steps="steps"
-      start-offset="1"
+      :start-offset="1"
     />
   </SlideShell>
 </template>
