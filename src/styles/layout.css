@@ -198,3 +198,44 @@
   word-break: break-word;
   hyphens: auto;
 }
+
+/* ============================================ */
+/* 修复：强制特定组件里的文字跟随 --font-scale   */
+/* ============================================ */
+
+/* 针对 origin / evolution 组件中的描述文字 */
+.node-desc {
+  font-size: calc(22px * var(--font-scale)) !important;
+  line-height: 1.65;
+}
+
+/* 针对文字里的代码块 */
+.node-desc code {
+  font-size: calc(0.92em * var(--font-scale)) !important;
+}
+
+/* 如果还有其他类似的坑，一并补上 */
+.card-desc,
+.intro-card,
+.step-note,
+.bubble {
+  /* 如果它们本身已经有 var(--fs-xxx) 就不需要这句，
+     但如果发现有某个没生效，加上这个可以强制兜底 */
+  /* font-size: calc(22px * var(--font-scale)) !important; */
+}
+
+/* 针对这个特定绿框的类名（可能是 card-desc, node-desc, summary-desc 等） */
+.summary-desc,
+.summary-head,
+.card-desc, 
+.node-desc {
+  font-size: calc(22px * var(--font-scale)) !important;
+  line-height: 1.6;
+}
+
+/* 确保文字里的行内代码也缩放 */
+.summary-desc code,
+.card-desc code,
+.node-desc code {
+  font-size: calc(0.92em * var(--font-scale)) !important;
+}

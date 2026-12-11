@@ -1,7 +1,7 @@
 export default {
   title: "第 6 讲 循环结构",
   subtitle: "让程序学会重复",
-  total: 24,
+  total: 25,
   category: "语法与基础算法",
   slides: [
     /* ===== 1 封面 ===== */
@@ -237,15 +237,26 @@ export default {
       }
     },
 
-    /* ===== 19 初赛渗透 ===== */
+    /* ===== 19 练习4：质数判断 ===== */
     {
-      id: 19, type: "grid", title: "初赛小知识：循环与执行次数", subtitle: "CSP-J/S 初赛必考", chapterTag: "第 6 讲 · 初赛渗透",
+      id: 19, type: "level-map", title: "课堂练习3：判断质数", subtitle: "综合运用循环与 break", chapterTag: "第 6 讲 · 实战演练",
+      data: { 
+        question: { title: "题干", desc: "输入一个整数 <code>n (n >= 2)</code>，如果是质数输出 <code>yes</code>，否则输出 <code>no</code>。<br>（质数：只能被 1 和它本身整除的数）", timer: "⏱ 限时 8 分钟" }, 
+        hints: ["如果 n 能被 2 到 n-1 之间的任何一个数整除，它就不是质数", "用 <code>for (int i = 2; i < n; i++)</code> 挨个试", "如果发现 <code>n % i == 0</code>，直接 <code>break;</code> 退学（不是质数了）", "最后用 <code>if (i == n)</code> 判断是怎么退出的"], 
+        answer: { codeFile: "codes/lesson-06/prime-check.cpp", snippet: "main" }, 
+        analysis: { title: "📖 解析", desc: "这道题完美结合了 <code>for</code> 循环和 <code>break</code>。<br>如果一个数能被中间任何数整除，循环就会提前 <code>break</code>。如果一直没被整除，循环会正常结束，此时 <code>i</code> 刚好等于 <code>n</code>。" } 
+      }
+    },
+
+    /* ===== 20 初赛渗透 ===== */
+    {
+      id: 20, type: "grid", title: "初赛小知识：循环与执行次数", subtitle: "CSP-J/S 初赛必考", chapterTag: "第 6 讲 · 初赛渗透",
       data: { cards: [ { icon: "🔁", title: "单循环次数", desc: "<code>for (i=1; i<=n; i++)</code><br>执行 <b>n</b> 次。<br><code>for (i=1; i<n; i++)</code><br>执行 <b>n-1</b> 次。" }, { icon: "📦", title: "嵌套循环次数", desc: "外层跑 <code>n</code> 次，内层跑 <code>m</code> 次。<br>总次数 = <b>n × m</b>。" }, { icon: "⚡", title: "break vs continue", desc: "<code>break</code> 结束整个循环。<br><code>continue</code> 只结束当前这一轮，进入下一轮。<br><b>常考：最后输出的结果是什么？</b>" } ], extra: { desc: '<b>📌 怎么考？</b><br>给一段循环代码，问你循环体执行了几次，或者最后的变量值是多少。', variant: 'flat' } }
     },
 
-    /* ===== 20 课堂小测 ===== */
+    /* ===== 21 课堂小测 ===== */
     {
-      id: 20, type: "quiz", title: "课堂小测", subtitle: "循环结构", chapterTag: "第 6 讲 · 课堂小测",
+      id: 21, type: "quiz", title: "课堂小测", subtitle: "循环结构", chapterTag: "第 6 讲 · 课堂小测",
       data: { 
         questions: [ 
           { id: 1, type: "single", difficulty: 2, source: "CSP-J 初赛真题练习 · 循环", optionLayout: "horizontal", question: "循环 <code>for (int i = 1; i <= 10; i++)</code> 的循环体执行了多少次？", options: [ { label: "A", text: "9" }, { label: "B", text: "10", correct: true }, { label: "C", text: "11" }, { label: "D", text: "死循环" } ], analysis: "从 1 开始，包含 10，每次加 1。共 <b>10</b> 次。" }, 
@@ -257,9 +268,9 @@ export default {
       }
     },    
     
-    /* ===== 21 总结：程序的三大基本结构 ===== */
+    /* ===== 22 总结：程序的三大基本结构 ===== */
     {
-      id: 21, type: "grid", title: "宏观视角：程序的三大基本结构", subtitle: "你已经学完了编程的全部底层逻辑", chapterTag: "第 6 讲 · 复习",
+      id: 22, type: "grid", title: "宏观视角：程序的三大基本结构", subtitle: "你已经学完了编程的全部底层逻辑", chapterTag: "第 6 讲 · 复习",
       data: {
         cards: [
           { icon: "📜", title: "1. 顺序结构", desc: "<b>像流水账，从上到下</b><br>代码按书写顺序一行行执行。<br><br><b>核心语法</b>：<br><code>语句1;</code><br><code>语句2;</code>" },
@@ -271,21 +282,21 @@ export default {
       }
     },
 
-    /* ===== 22 今日总结 ===== */
+    /* ===== 23 今日总结 ===== */
     {
-      id: 22, type: "quote", title: "今日总结", subtitle: "今天我们学会了",
+      id: 23, type: "quote", title: "今日总结", subtitle: "今天我们学会了",
       data: { text: "让电脑替我们做无聊的重复劳动。", author: "—— 循环结构第一课", points: [ "for 适合已知次数的循环", "while 适合未知次数、条件触发的循环", "i++ 先使用后加一，++i 先加一后使用", "sum = sum + i 是累加器模型", "break 毁灭整个循环，continue 跳过本轮", "数位分离：n % 10 和 n / 10" ], highlight: { title: "📌 关键口诀", desc: "for 循环三要素：初值、条件、步长；while 循环防死锁，变量更新不能忘；累加求和存钱罐，break 退学 continue 请假。" } }
     },
 
-    /* ===== 23 课后作业 ===== */
+    /* ===== 24 课后作业 ===== */
     {
-      id: 23, type: "grid", title: "课后作业 · OJ 实战", subtitle: "打开洛谷，完成以下 3 道题",
+      id: 24, type: "grid", title: "课后作业 · OJ 实战", subtitle: "打开洛谷，完成以下 3 道题",
       data: { cards: [ { icon: "🟢", title: "基础 1 · P5722", link: "https://www.luogu.com.cn/problem/P5722", desc: "<b>数列求和</b><br>考察：for 循环累加<br>难度：★" }, { icon: "🟢", title: "基础 2 · P5721", link: "https://www.luogu.com.cn/problem/P5721", desc: "<b>数字直角三角形</b><br>考察：嵌套循环<br>难度：★★" }, { icon: "🔴", title: "挑战 · P5727", link: "https://www.luogu.com.cn/problem/P5727", desc: "<b>冰雹猜想</b><br>考察：while 循环<br>难度：★★" } ] }
     },
 
-    /* ===== 24 结束页 ===== */
+    /* ===== 25 结束页 ===== */
     {
-      id: 24, type: "ending", title: "第六讲结束", subtitle: "你的程序，从此拥有了无穷的力量", chapterTag: false,
+      id: 25, type: "ending", title: "第六讲结束", subtitle: "你的程序，从此拥有了无穷的力量", chapterTag: false,
       data: { slogan: "科学教育 · 创新课程", extra: { title: "🌟 什么是真正的“计算”", desc: "今天，你只学了 4 行代码（for 循环），就能让电脑一秒算完 1 亿次加法。<br>这就是为什么计算机叫“电脑”——它是真正的重复劳动终结者。<br><br>但在编程世界里，如果存 1 个数据用变量，那存 100 个数据呢？<br>下一讲，我们将学习把数据排成一排的魔法——<b>数组</b>。", variant: "card-glow" } }
     },
   ],

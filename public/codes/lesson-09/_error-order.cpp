@@ -3,7 +3,7 @@ using namespace std;
 
 // @snippet-start main
 int main() {
-    printStar(); // 报错：找不到这个函数
+    printStar();
     return 0;
 }
 

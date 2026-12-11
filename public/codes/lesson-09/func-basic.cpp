@@ -8,8 +8,8 @@ int square(int x) {
 
 int main() {
     int a = 5;
-    int result = square(a); // a 是实参
-    cout << result;
+    int ans = square(a);
+    cout << ans << endl;
     return 0;
 }
 // @snippet-end main

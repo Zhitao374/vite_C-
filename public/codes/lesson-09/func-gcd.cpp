@@ -10,11 +10,4 @@ int gcd(int a, int b) {
     }
     return a;
 }
-
-int main() {
-    int x, y;
-    cin >> x >> y;
-    cout << gcd(x, y);
-    return 0;
-}
 // @snippet-end main

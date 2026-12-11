@@ -1,26 +1,28 @@
 export default {
   title: "第 9 讲 函数",
   subtitle: "让代码可以复用",
-  total: 29,
+  total: 25,
   category: "语法与基础算法",
   slides: [
     /* ===== 1 封面 ===== */
     {
       id: 1, type: "cover", title: "函数", subtitle: "让代码可以复用", chapterTag: false,
-      data: { accentWord: "函数", meta: ["青少年信息学竞赛 C++ 入门课程", "CSP-J/S 冲刺 · 第 8 讲"] },
+      data: { accentWord: "函数", meta: ["青少年信息学竞赛 C++ 入门课程", "CSP-J/S 冲刺 · 第 9 讲"] },
     },
 
     /* ===== 2 钩子 ===== */
     {
-      id: 2, type: "dialog", title: "复制粘贴的灾难", subtitle: "程序员最痛恨的事", chapterTag: "第 9 讲 · 开场",
+      id: 2, type: "dialog", title: "面条代码的绝望", subtitle: "为什么我们需要函数？", chapterTag: "第 9 讲 · 开场",
       data: {
         lines: [
-          { who: "student", text: "小 C，老师让我算 3 个圆的面积，我直接复制粘贴公式，搞定了！" },
-          { who: "robot", text: "那如果是算 100 个圆呢？" },
-          { who: "student", text: "那就……复制 100 次？" },
-          { who: "robot", text: "如果有一天，老师让你把 \\(\\pi\\) 的精度从 3.14 改成 3.14159。你难道要把这 100 行代码一行一行全改一遍？" },
-          { who: "student", text: "改漏一个就全完了！" },
-          { who: "robot", text: "所以，真正的高手绝不做复制粘贴的苦力。我们要把这段计算逻辑“打包”起来，起个名字。这就是今天的主角——<b>函数</b>。" },
+          { who: "student", text: "小 C，上节课学了循环，我现在算阶乘可快了！比如算 \(5!\)，我写个 for 循环 5 秒钟搞定。" },
+          { who: "robot", text: "不错。那如果老师让你算 \(1! + 2! + 3! + 4! + 5!\) 呢？" },
+          { who: "student", text: "这也难不倒我！写一个外层 for 循环遍历 1 到 5，里面再套一个内层 for 循环算阶乘，累加起来就行。" },
+          { who: "robot", text: "那如果，老师不仅让你算 \(5!\)，还让你单独输出 \(10!\) 和 \(20!\) 的值呢？" },
+          { who: "student", text: "嗯……那我只能把那一坨“双层嵌套循环”复制粘贴三次？" },
+          { who: "robot", text: "不仅如此，如果老师突然加了一条要求：“<b>阶乘增长太快，容易爆 int，必须用 long long，如果超过 20 还要输出错误提示。</b>”<br>你是不是得把复制出来的三段代码，里面的变量名、类型和判断，挨个改一遍？" },
+          { who: "student", text: "天呐，如果以后还要算 \(30!\)，那主函数不得变成几百行的“意大利面条”？改漏一个就全崩了！" },
+          { who: "robot", text: "这就是为什么有了循环，我们依然需要<b>函数</b>。<br>循环是用来处理“同类数据”的；而函数，是用来<b>打包“一整套复杂动作”</b>的。<br>如果有一个叫 <code>fact(n)</code> 的加工厂，主函数里只要写 <code>cout << fact(5)</code> 就行了，不管怎么改需求，只需要改加工厂内部一次！" },
         ]
       }
     },
@@ -51,11 +53,40 @@ export default {
       },
     },
 
-    /* ===== 5 认识最简单的函数 ===== */
+        /* ===== 5 概念具象化：函数的黑盒模型 ===== */
     {
-      id: 5, type: "code-split", title: "认识最简单的函数", subtitle: "无参无返回值的函数",
+      id: 5, type: "split", title: "数学映射与黑盒", subtitle: "函数到底是个什么东西？", chapterTag: "第 9 讲 · 概念理解",
       data: {
-        intro: "📖 今天我们要造一个‘黑盒加工机’。第一台机器最简单，它不需要你给原料（无参数），也不给你吐出成品（无返回值），它的任务只是单纯地干一件事。<br>看这段代码：",
+        intro: "📖 数学里我们学过 \\(y = f(x)\\)。给一个 \\(x\\)，经过规则 \\(f\\) 的加工，得到一个 \\(y\\)。<br>C++ 的函数也是一台<b>黑盒加工机</b>。你可以把它想象成一台“榨汁机”。",
+        panes: [
+          {
+            title: "榨汁机的结构",
+            icon: "🧃",
+            items: [
+              { 
+                desc: "<div style='text-align:center; font-size:40px; line-height:1.5;'><br>🍎 原材料<br>⬇️<br>⚙️ [ 机器内部 ]<br>⬇️<br>🧃 果汁<br><br></div><div style='text-align:center; font-weight:bold; color:var(--primary);'>输入什么，就加工什么，最后吐出结果。</div>" 
+              }
+            ]
+          },
+          {
+            title: "拆解三大核心部件",
+            icon: "⚙️",
+            items: [
+              { title: "📥 入口（参数）", desc: "机器需要的原材料（比如苹果）。调用时你塞进去什么，它就收到什么。" },
+              { title: "⚙️ 加工（函数体）", desc: "机器内部的齿轮运转（大括号里的代码），负责把原材料加工成成品。" },
+              { title: "📤 出口（返回值）", desc: "最后用 <code>return</code> 把成品（果汁）吐出来。如果机器不吐果汁，那就是空的（void）。" }
+            ]
+          }
+        ],
+        footer: '<b>📌 核心思想</b>：我们不需要知道榨汁机内部齿轮是怎么咬合的，只要知道塞进苹果，按下开关，就能喝到果汁。这就是函数的“封装”。'
+      }
+    },
+
+    /* ===== 6 认识最简单的函数 ===== */
+    {
+      id: 6, type: "code-split", title: "最简单的机器", subtitle: "无参无返回值", 
+      data: {
+        intro: "📖 第一台机器最简单，它不需要你给原料（无参数），也不给你吐成品（无返回值），它的任务只是单纯地干一件事。",
         codeFile: "codes/lesson-09/func-basic-void.cpp", snippet: "main",
         annotations: [
           { line: 2, title: "void printStar()", desc: "<code>void</code> 表示“空的”，意思是它不吐出任何结果。括号是空的，表示不需要参数。" },
@@ -63,13 +94,12 @@ export default {
           { line: 7, title: "printStar();", desc: "在 main 里喊一声它的名字加括号，机器就启动了！" },
         ],
         output: "*****",
-        extra: { desc: '<b>📌 总结</b>：定义一个函数，就是给它起个名字，告诉它该干什么（写在大括号里）。', variant: 'flat' }
       }
     },
 
-    /* ===== 6 冲突①：放错位置的尴尬 ===== */
+    /* ===== 7 冲突①：放错位置的尴尬 ===== */
     {
-      id: 6, type: "code-walkthrough", title: "眼见为实：放错位置的尴尬", subtitle: "为什么编译器不认识它？", chapterTag: "第 9 讲 · 概念理解",
+      id: 7, type: "code-walkthrough", title: "眼见为实：放错位置的尴尬", subtitle: "为什么编译器不认识它？", chapterTag: "第 9 讲 · 概念理解",
       data: {
         intro: "刚才的代码跑得很完美，因为你把 <code>printStar()</code> 写在了 <code>main()</code> 的上面。<br>如果你习惯了写流水账，把它写在了 <code>main()</code> 的下面，会发生什么？敲一下看看：",
         codeFile: "codes/lesson-09/_error-order.cpp", snippet: "main",
@@ -82,9 +112,9 @@ export default {
       }
     },
 
-    /* ===== 7 解药：声明与定义 ===== */
+    /* ===== 8 解药：声明与定义 ===== */
     {
-      id: 7, type: "grid", title: "声明与定义", subtitle: "提前给编译器打个招呼", chapterTag: "第 9 讲 · 概念理解",
+      id: 8, type: "grid", title: "声明与定义", subtitle: "提前给编译器打个招呼", chapterTag: "第 9 讲 · 概念理解",
       data: {
         cards: [
           { icon: "🥇", title: "方法一：写最前面", desc: "把整个函数，直接剪贴到 <code>main</code> 函数的上方。<br>这是最常用、最不易出错的办法。" },
@@ -94,56 +124,43 @@ export default {
       }
     },
 
-    /* ===== 8 核心揭示：数学映射与黑盒 ===== */
-    {
-      id: 8, type: "origin", title: "数学映射与黑盒", subtitle: "函数的本质", chapterTag: "第 9 讲 · 概念理解",
-      data: {
-        problem: {
-          title: "函数到底是个什么东西？",
-          points: ["数学里我们学过 \\(y = f(x)\\)，给一个 \\(x\\)，机器算出 \\(y\\)。", "C++ 的函数也是一台黑盒加工机。", "你投进去苹果（输入数据），机器吐出果汁（输出结果）。"]
-        },
-        evolution: [
-          { icon: "📥", era: "入口", title: "参数", desc: "机器需要原材料。写 <code>int square(int x)</code> 里的 \\(x\\) 就是占位符。" },
-          { icon: "⚙️", era: "加工", title: "函数体", desc: "大括号里的代码，负责把原材料加工成成品。" },
-          { icon: "📤", era: "出口", title: "返回值", desc: "用 <code>return</code> 把成品吐出来。如果是 <code>void</code>，就不吐成品。" },
-        ],
-        summary: {
-          title: "封装 = 一次编写，处处调用",
-          desc: "我们不需要知道黑盒里面是怎么算的，只要知道塞进 5，它吐出 25 就行了。",
-          code: "int square(int x) {\n    return x * x;\n}"
-        }
-      }
-    },
-
     /* ===== 9 函数的进阶：带参无返回值 ===== */
     {
       id: 9, type: "code-split", title: "函数的进阶：带参无返回", subtitle: "把数据塞给黑盒", 
       data: {
-        intro: "📖 如果我想打印 * 号，但要指定打印几个呢？<br>这就需要让函数接收数据，也就是“参数”。",
+        intro: "📖 如果我想打印 * 号，但要指定打印几个呢？<br>这就需要让函数接收数据，也就是“参数”。<br>这里引出了两个极其重要的词汇：<b>形参</b>与<b>实参</b>。看代码体会一下：",
         codeFile: "codes/lesson-09/func-params-void.cpp", snippet: "main",
         annotations: [
-          { line: 4, title: "void printStar(int n)", desc: "括号里的 <code>int n</code> 叫<b>形参</b>，它就像一个占位符，等待接收具体的数字。" },
-          { line: 5, title: "for (int i = 0; i < n; i++)", desc: "在函数里，你可以直接把 <code>n</code> 当成普通变量用。" },
-          { line: 10, title: "printStar(3);", desc: "这里的 <code>3</code> 叫<b>实参</b>（真正的材料），把它塞给形参 <code>n</code>。" },
+          { line: 4, title: "void printStar(int n)", desc: "括号里的 <code>int n</code> 叫<b>【形参】</b>。<br>它是机器上的“进料口”，一个占位符，等待接收具体的数字。" },
+          { line: 5, title: "for (int i = 0; i < n; i++)", desc: "在函数内部，你可以直接把形参 <code>n</code> 当成普通变量用。" },
+          { line: 10, title: "printStar(3);", desc: "这里的 <code>3</code> 叫<b>【实参】</b>。<br>它是你真正塞进进料口的“水果”，也就是具体的数值。" },
         ],
         output: "***",
-        extra: { desc: '<b>📌 总结</b>：有参数时，调用必须给括号里传值，且<b>类型要匹配</b>（形参是 int，实参也得是 int）。', variant: 'flat' }
+        extra: { 
+          title: "💡 形参 vs 实参（必须搞懂的概念）",
+          desc: "<div><b>【形参】（定义时）</b>：函数括号里写的变量名，比如 <code>int n</code>。它只是“形式”上的，现在没有值，只是预留了一个位置。</div><div><b>【实参】（调用时）</b>：你在 main 里调用函数时，括号里填入的真实数据，比如 <code>3</code>。这是“实际”参与运算的数据。</div><div><b>📌 黄金法则</b>：把实参塞给形参时，<b>类型必须匹配</b>。形参是 <code>int</code>（进料口规定放整数），实参也得是整数 <code>3</code>；如果你塞一个带小数的 <code>3.14</code>，机器可能就会卡住。</div>", 
+          variant: "card-primary" 
+        }
       },
     },
 
-    /* ===== 10 形参、实参与返回值 ===== */
+    /* ===== 10 核心进阶：带返回值 ===== */
     {
-      id: 10, type: "code-split", title: "形参、实参与返回值", subtitle: "标准写法演示",
+      id: 10, type: "code-split", title: "核心进阶：带返回值", subtitle: "黑盒终于会吐果汁了",
       data: {
-        intro: "📖 看这段标准的函数代码。<br>定义时的括号里的变量叫<b>形参</b>，调用时传进去的真实数值叫<b>实参</b>。",
+        intro: "📖 刚才那台机器只负责干活（打印 * 号），不给结果（<code>void</code>）。<br>但现在，如果我们让机器算一个数的平方，并<b>把结果交还给我们</b>呢？<br>这就需要给机器装上一个“出汁口”——也就是<b>返回值</b>。看这段标准代码：",
         codeFile: "codes/lesson-09/func-basic.cpp", snippet: "main",
         annotations: [
-          { line: 5, title: "int square(int x)", desc: "返回类型 int；形参 x" },
-          { line: 6, title: "return x * x;", desc: "算出结果并返回。执行到这里，函数立刻结束。" },
-          { line: 11, title: "square(a)", desc: "调用函数，a 是实参（真正的材料）。" },
+          { line: 5, title: "int square(int x)", desc: "头上的 <code>int</code> 就是出汁口类型！它向全世界宣告：我这台机器最终会吐出一个整数。" },
+          { line: 6, title: "return x * x;", desc: "用 <code>return</code> 把算出的果汁吐出来。<br>执行到这里，函数立刻结束！" },
+          { line: 11, title: "int ans = square(a);", desc: "调用者可以用一个变量接住果汁，也可以直接塞进 cout 里。" },
         ],
         output: "25",
-        extra: { desc: '<b>📌 注意</b>：函数返回类型如果是 <code>int</code>，就<b>必须</b>有 <code>return</code> 返回对应类型。如果是 <code>void</code>，则不需要。', variant: 'flat' }
+        extra: { 
+          title: "💡 返回值的三条铁律", 
+          desc: "<div>1. <b>类型必须对应</b>：头上写了 <code>int</code>，就绝对不能 <code>return 3.14;</code>。</div><div>2. <b>return 拥有最高权力</b>：只要执行到 <code>return</code>，后面的代码统统不跑了，函数直接结束。</div><div>3. <b>void 不能接果汁</b>：如果函数是 <code>void</code>，里面就不能写 <code>return 值;</code>，只能写光秃秃的 <code>return;</code>（或者干脆不写）。</div>", 
+          variant: "card-primary" 
+        }
       },
     },
 
@@ -155,7 +172,7 @@ export default {
         steps: [
           {
             stack: [{ id: 1, name: "main()", status: "running" }],
-            line: 6, // 👈 改这里
+            line: 6, 
             code: "int result = square(5);",
             note: "main 函数正在运行，准备调用 square(5)。"
           },
@@ -172,7 +189,7 @@ export default {
             stack: [
               { id: 1, name: "main()", status: "running" }
             ],
-            line: 6, // 👈 改这里
+            line: 6, 
             code: "int result = square(5); // result = 25",
             note: "square 执行完毕，返回 25，出栈。main 恢复运行并拿到了结果。"
           }
@@ -201,28 +218,68 @@ export default {
         question: { title: "题干", desc: "编写一个函数 <code>bool isPrime(int n)</code>，判断 n 是否为质数。在 main 中读入 n，调用函数，是输出 Yes，否则输出 No。", timer: "⏱ 限时 8 分钟" },
         hints: ["函数返回类型是 <code>bool</code>", "如果是质数，<code>return true;</code>", "主函数里用 <code>if (isPrime(num))</code> 来接"],
         answer: { codeFile: "codes/lesson-09/practice-prime.cpp", snippet: "main" },
-        analysis: { title: "📖 解析", desc: "判断质数的逻辑比较复杂，如果直接写在 main 里，会显得很乱。把它封装进 <code>isPrime</code> 后，主函数只要读代码像读英语一样：“如果它是质数，就输出 Yes”。这就是函数让逻辑清晰的作用。" },
+        analysis: { title: "📖 解析", desc: "判断质数的逻辑比较复杂，如果直接写在 main 里，会显得很乱。把它封装进 <code>isPrime</code> 后，主函数读起来像英语一样：“如果它是质数，就输出 Yes”。这就是函数让逻辑清晰的作用。" },
       },
     },
 
-    /* ===== 14 冲突②：交换惨案 ===== */
+    /* ===== 14 引入：完美的交换逻辑 ===== */
     {
-      id: 14, type: "code-walkthrough", title: "眼见为实：交换惨案", subtitle: "为什么函数里改了，外面没变？", chapterTag: "第 9 讲 · 概念理解",
+      id: 14, type: "code-walkthrough", title: "写个交换函数", subtitle: "为什么函数里改了，外面没变？", chapterTag: "第 9 讲 · 实战演练",
       data: {
-        intro: "我们知道怎么交换两个数。现在我们把它封装进一个函数：<br><code>void swap(int a, int b)</code>。<br>大家敲一下看看，x 和 y 到底换了没有？",
+        intro: "📖 <b>小挑战</b>：我们要实现两个数交换。<br>假设现在杯子 a 里装着 1，杯子 b 里装着 2，如果不允许直接倒掉，怎么才能把它们换过来？<br>请在代码第 6 行的位置，自己尝试写出交换逻辑。",
         codeFile: "codes/lesson-09/_error-swap.cpp", snippet: "main",
         steps: [
-          { title: "初始状态", line: 8, vars: { x: "1", y: "2" }, note: "main 里的 x 和 y。" },
-          { title: "调用函数", line: 9, vars: { x: "1", y: "2" }, note: "把 x 和 y 传给 swap 函数。" },
-          { title: "见证奇迹", line: 10, vars: { x: "1", y: "2" }, note: "<b>根本没交换！</b>输出依然是 1 2。函数里的交换全白费了。" }
+          {
+            title: "1. 留下悬念",
+            line: 4,
+            hiddenLines: [8, 9, 10], // 把交换逻辑藏起来
+            placeholder: "    // 大家想好怎么写了吗？",
+            vars: { a: "1", b: "2" },
+            note: "想出来了吗？只要借用第三个空位置过渡一下，就能把两个数完美调包。"
+          },
+          {
+            title: "2. 揭晓答案并运行",
+            line: 12,
+            hiddenLines: [], // 全部显示
+            vars: { a: "2", b: "1" },
+            note: "看第 8 到 10 行，这就是标准答案。<br>运行后发现：<b>函数内打印出来是 2 1，交换成功了！</b>"
+          },
+          {
+            title: "3. 见证惨案",
+            line: 17,
+            hiddenLines: [],
+            vars: { a: "2", b: "1", x: "1", y: "2" },
+            note: "但是！当程序回到 main 函数，执行第 17 行的输出时，结果依然是 <b>1 2</b>！<br>明明在函数里换了，为什么外面没变？"
+          }
         ],
-        extra: { desc: '<b>📌 悬念</b>：明明在函数里 a 和 b 已经换了，为什么外面的 x 和 y 稳如泰山？下一页揭晓。', variant: 'flat' }
+        output: "函数内： 2 1\n函数外： 1 2",
+        extra: { desc: '<b>📌 悬念</b>：难道函数里的交换是假的？下一页我们钻进内存，看看究竟发生了什么。', variant: 'flat' }
       }
     },
 
-    /* ===== 15 揭示：复印件的比喻 ===== */
+    /* ===== 15 动画揭秘：复印件的调包计 ===== */
     {
-      id: 15, type: "dialog", title: "为什么没交换？", subtitle: "值是“复印件”，不是原件", chapterTag: "第 9 讲 · 概念理解",
+      id: 15, type: "step-variables", title: "眼见为实：复印件的调包计", subtitle: "这4个盒子到底谁是谁？", chapterTag: "第 9 讲 · 概念理解",
+      data: {
+        intro: "📖 让我们穿透内存，看看刚才交换失败的原因。<br>屏幕上出现了 4 个盒子：<b>蓝色的 x、y 是 main 里的“原件”，橙色的 a、b 是函数里的“复印件”。</b>",
+        containers: [
+          { id: "main_x", label: "x (main 原件)", theme: "primary", op: "" },
+          { id: "main_y", label: "y (main 原件)", theme: "primary", op: "" },
+          { id: "func_a", label: "a (swap 复印件)", theme: "accent", op: "" },
+          { id: "func_b", label: "b (swap 复印件)", theme: "accent" }
+        ],
+        steps: [
+          { main_x: "1", main_y: "2", func_a: "-", func_b: "-", note: "main 函数里准备了原件：<b>x = 1，y = 2</b>。" },
+          { main_x: "1", main_y: "2", func_a: "1", func_b: "2", note: "调用 <code>swap(x, y)</code>。函数启动，它<b>复印</b>了 x 和 y 的值。<br>现在有了复印件：<b>a = 1，b = 2</b>。" },
+          { main_x: "1", main_y: "2", func_a: "2", func_b: "1", updated: ["func_a", "func_b"], note: "看右边！函数内部用 temp 进行了交换。<br>复印件换得很成功：<b>a 变成了 2，b 变成了 1</b>。" },
+          { main_x: "1", main_y: "2", func_a: "2", func_b: "1", note: "函数运行结束，复印件被销毁。<br>回头看看左边的蓝盒子——原件的 x 和 y 从头到尾<b>纹丝不动</b>！这就是为什么你打印出来还是 1 2。" }
+        ]
+      }
+    },
+
+    /* ===== 16 揭示：复印件的比喻 ===== */
+    {
+      id: 16, type: "dialog", title: "为什么没交换？", subtitle: "值是“复印件”，不是原件", chapterTag: "第 9 讲 · 概念理解",
       data: {
         lines: [
           { who: "student", text: "小 C，见鬼了！函数里明明换了，怎么外面没变？" },
@@ -241,66 +298,66 @@ export default {
       }
     },
 
-    /* ===== 16 作用域与局部变量 ===== */
+    /* ===== 17 作用域与局部变量 ===== */
     {
-      id: 16, type: "code-split", title: "作用域与局部变量", subtitle: "出了门就销毁", chapterTag: "第 9 讲 · 概念理解",
+      id: 17, type: "code-split", title: "作用域与局部变量", subtitle: "出了门就销毁", chapterTag: "第 9 讲 · 概念理解",
       data: {
         intro: "📖 既然函数是黑盒，那在函数里定义的变量，出了函数还能用吗？<br>答案是：不能。函数里的变量叫<b>局部变量</b>，它只在函数内部存活。",
-        codeFile: "codes/lesson-09/func-scope.cpp", snippet: "main",
+        codeFile: "codes/lesson-09/func-scope.cpp", 
+        // 去掉 snippet，展示全量代码
         annotations: [
-          { line: 2, title: "int global_num = 100;", desc: "定义在所有函数外面，叫全局变量，谁都能用。" },
-          { line: 5, title: "int local_num = 10;", desc: "定义在函数里，叫局部变量，出了函数就死掉。" },
-          { line: 11, title: "testScope();", desc: "调用函数，里面能成功访问全局和局部的变量。" },
+          { line: 5, title: "int global_num = 100;", desc: "定义在所有函数外面，叫全局变量，谁都能用。" },
+          { line: 8, title: "int local_num = 10;", desc: "定义在函数里，叫局部变量，出了函数就死掉。" },
+          { line: 13, title: "testScope();", desc: "调用函数，里面能成功访问全局和局部的变量。" },
         ],
         output: "函数内： 10 100",
         extra: { desc: '<b>📌 机房急救</b>：如果在 main 里尝试打印 local_num，编译器会报错“未定义”。因为它在 testScope 的大括号结束时就已经被销毁了。', variant: 'flat' }
       },
     },
 
-    /* ===== 17 揭示：为什么是铺地砖？ ===== */
+    /* ===== 18 揭秘：图解辗转相除法 ===== */
     {
-      id: 17, type: "origin", title: "揭秘：为什么是铺地砖？", subtitle: "把数字变成图形的魔法", chapterTag: "第 9 讲 · 算法揭秘",
+      id: 18, type: "origin", title: "揭秘：完美的铺地砖魔法", subtitle: "图解欧几里得算法", chapterTag: "第 9 讲 · 算法揭秘",
       data: {
         problem: {
-          title: "先别管代码，回归小学知识",
+          title: "怎么用最快的方法求出 14 和 8 的最大公约数？",
           points: [
-            "求 18 和 12 的公约数，就是找既能整除 18，又能整除 12 的数。",
-            "18 的因数：1, 2, 3, 6, 9, 18",
-            "12 的因数：1, 2, 3, 4, 6, 12",
-            "它们的公共因数（公约数）有：<b>1, 2, 3, 6</b>。最大的那个，就是 <b>6</b>。"
+            "求 14 和 8 的最大公约数，就是找既能整除 14，又能整除 8 的数。",
+            "如果我们把这个过程想象成<b>“铺地砖”</b>呢？",
+            "有一个长 14、宽 8 的长方形房间。我们要用<b>正方形</b>地砖把它刚好铺满，地砖的边长必须是整数。"
           ]
         },
         evolution: [
           { 
             icon: "📏", 
-            era: "思维转换", 
-            title: "如果把数字变成长度……", 
-            desc: "18 是长，12 是宽。<br>如果边长是 <b>2</b>：18 能由 9 个 2 组成，12 能由 6 个 2 组成。<br>如果边长是 <b>3</b>：18 由 6 个 3，12 由 4 个 3。<br>如果边长是 <b>6</b>：18 由 3 个 6，12 由 2 个 6。" 
+            era: "第一刀", 
+            title: "切掉最大的正方形", 
+            desc: "长 14，宽 8。最大的地砖肯定受限于短边 8。<br>切掉一个橙色的 <b>8×8</b> 后，右边剩下一个 <b>长 8，宽 6</b> 的长方形。<br><br><div style='display:flex; margin-top:15px; border:2px solid #333; width:280px; height:160px;'><div style='width:160px; height:160px; background:#ff8c00; border-right:2px solid #333; display:flex; align-items:center; justify-content:center; font-size:32px; color:#fff; font-weight:bold;'>8×8</div><div style='width:120px; height:160px; background:#ff69b4; display:flex; align-items:center; justify-content:center; font-size:24px; color:#fff; font-weight:bold; writing-mode:vertical-lr;'>8×6</div></div>" 
           },
           { 
             icon: "🧱", 
-            era: "图形映射", 
-            title: "这不就是铺地砖吗？", 
-            desc: "我们拿一个长 18、宽 12 的长方形房间。<br>拿边长 2 的正方形能铺满（需要 54 块）；<br>拿边长 3 的也能铺满（需要 24 块）；<br>拿边长 6 的正方形也能铺满（只需要 6 块，最省砖！）。" 
+            era: "第二刀", 
+            title: "继续切剩下的部分", 
+            desc: "对于剩下的 8×6，同理，短边是 6。<br>切掉一个粉色的 <b>6×6</b> 后，剩下一个 <b>长 6，宽 2</b> 的细长条。<br><br><div style='display:flex; margin-top:15px; border:2px solid #333; width:280px; height:160px;'><div style='width:160px; height:160px; background:#ff8c00; border-right:2px solid #333; display:flex; align-items:center; justify-content:center; font-size:32px; color:#fff; font-weight:bold;'>8×8</div><div style='display:flex; flex-direction:column; width:120px; height:160px;'><div style='height:120px; background:#ff69b4; border-bottom:2px solid #333; display:flex; align-items:center; justify-content:center; font-size:24px; color:#fff; font-weight:bold;'>6×6</div><div style='height:40px; background:#ffff00; display:flex; align-items:center; justify-content:center; font-size:20px; color:#333; font-weight:bold;'>6×2</div></div></div>" 
           },
           { 
             icon: "🎯", 
-            era: "问题等价", 
-            title: "终极转化", 
-            desc: "<b>求最大公约数，就等价于：要找多大的正方形地砖，能刚好把长 18、宽 12 的房间铺满，且地砖的数量最少（地砖最大）。</b>" 
+            era: "第三刀", 
+            title: "完美切完！", 
+            desc: "最后剩下 6×2，刚好可以切成三个黄色的 <b>2×2</b> 地砖。<br>一点点都没剩下！所以最大地砖边长就是 <b>2</b>。<br><br><div style='display:flex; margin-top:15px; border:2px solid #333; width:280px; height:160px;'><div style='width:160px; height:160px; background:#ff8c00; border-right:2px solid #333; display:flex; align-items:center; justify-content:center; font-size:32px; color:#fff; font-weight:bold;'>8×8</div><div style='display:flex; flex-direction:column; width:120px; height:160px;'><div style='height:120px; background:#ff69b4; border-bottom:2px solid #333; display:flex; align-items:center; justify-content:center; font-size:24px; color:#fff; font-weight:bold;'>6×6</div><div style='display:flex; height:40px;'><div style='width:40px; height:40px; background:#ffff00; border-right:2px solid #333; display:flex; align-items:center; justify-content:center; font-size:16px; color:#333; font-weight:bold;'>2</div><div style='width:40px; height:40px; background:#ffff00; border-right:2px solid #333; display:flex; align-items:center; justify-content:center; font-size:16px; color:#333; font-weight:bold;'>2</div><div style='width:40px; height:40px; background:#ffff00; display:flex; align-items:center; justify-content:center; font-size:16px; color:#333; font-weight:bold;'>2</div></div></div></div>" 
           }
         ],
         summary: {
-          title: "下一步：怎么切出最大的正方形？",
-          desc: "既然要找最大的正方形，我们肯定是用房间里最短的边（宽 12）去切。<br>切掉一个 12×12 的大正方形后，剩下一个 12×6 的小长方形。<br>对于这块小长方形，继续切……",
-          code: "// 18 % 12 = 6 (切掉 12×12 后，剩下的短边长 6)\n// 12 % 6 = 0  (12×6 的长方形刚好能切成两个 6×6)"
+          title: "算法与几何的完美映射",
+          desc: "每次切掉最大的正方形，就相当于代码里算了一次 <code>a % b</code>（算余数）。<br>当刚好能切完，余数变成 0，最后那个正方形的边长，就是最大公约数！",
+          code: "// 14 % 8 = 6 (第一刀，剩宽 6)\n// 8 % 6 = 2 (第二刀，剩宽 2)\n// 6 % 2 = 0 (第三刀，刚好切完)"
         }
       }
     },
 
-        /* ===== 18 演算：GCD 代码运行轨迹 ===== */
+    /* ===== 19 演算：GCD 代码运行轨迹 ===== */
     {
-      id: 18, type: "code-walkthrough", title: "眼见为实：切砖轨迹", subtitle: "几何与代码的完美对应", chapterTag: "第 9 讲 · 实战演练",
+      id: 19, type: "code-walkthrough", title: "眼见为实：切砖轨迹", subtitle: "几何与代码的完美对应", chapterTag: "第 9 讲 · 实战演练",
       data: {
         intro: "把切地砖的过程翻译成代码，它就是一个 while 循环。我们看代码一步步怎么对应的：",
         codeFile: "codes/lesson-09/func-gcd.cpp", snippet: "main",
@@ -316,19 +373,6 @@ export default {
       }
     },
 
-    /* ===== 19 脑力挑战：自己切一刀 ===== */
-    {
-      id: 19, type: "grid", title: "脑力挑战：自己切一刀", subtitle: "如果没有电脑，你会算吗？", chapterTag: "第 9 讲 · 实战演练",
-      data: {
-        cards: [
-          { icon: "🧠", title: "挑战题目", desc: "现在，请你不要看代码。用刚才学的“切地砖”原理，在草稿纸上手动推导：<br><b>gcd(48, 18)</b> 的过程。" },
-          { icon: "✂️", title: "第一步", desc: "48 和 18。切掉几个 18×18 的正方形？剩下多大的长方形？" },
-          { icon: "✂️", title: "第二步", desc: "用剩下的短边继续切，直到刚好切完。最后那个完美正方形的边长是多少？" },
-          { icon: "🏆", title: "终极法则", desc: "算完之后，你再去 OJ 上提交刚才的代码。你会发现，无论输入什么，它都在重复你刚才在草稿纸上切砖的动作。" },
-        ],
-        extra: { desc: '<b>📌 课后作业</b>：去洛谷完成 P5735（距离函数）和 P5737（闰年展示）。今天没有新语法，只有对黑盒的深刻理解。', variant: 'flat' }
-      }
-    },
     /* ===== 20 函数设计法则：所以呢？ ===== */
     {
       id: 20, type: "grid", title: "函数设计法则：所以呢？", subtitle: "学完了坑，以后怎么写好函数？", chapterTag: "第 9 讲 · 概念总结",
@@ -337,7 +381,7 @@ export default {
           { icon: "📦", title: "法则一：靠“参数”进货", desc: "函数要算数据，应该通过参数（实参）传进去，就像把材料塞进机器。" },
           { icon: "📤", title: "法则二：靠“return”出货", desc: "算出的结果，通过 <code>return</code> 交出来。因为传参传的是复印件，你在函数里乱改，外面根本不知道。" },
           { icon: "🛡️", title: "法则三：保护“原变量”", desc: "值传递的好处就是“保护”。你在函数里把参数算得面目全非，外面的原变量依然安好。" },
-          { icon: "🧱", title: "法则四：局部变量别越界", desc: "每个函数内部都有自己的变量（局部变量），它们出了门就消失。这防止了不同函数间的变量名冲突（你叫你的 <code>sum</code>，我叫我的 <code>sum</code>，互不干扰）。" },
+          { icon: "🧱", title: "法则四：局部变量别越界", desc: "每个函数内部都有自己的变量（局部变量），它们出了门就消失。这防止了不同函数间的变量名冲突。" },
         ],
         extra: { desc: '<b>📌 黄金准则</b>：一个好函数，应该像一个干净的黑盒——<b>传参进去，返回结果出来，绝不在里面偷偷修改外面的大局</b>。', variant: 'flat' }
       }
@@ -390,55 +434,9 @@ export default {
       },
     },
 
-    /* ===== 25 下节预告 ===== */
+    /* ===== 25 结束页 ===== */
     {
-      id: 25, type: "radial", title: "下节预告", subtitle: "第 9 讲 · 递归",
-      data: { center: "递归", items: [ { text: "函数调用自己" }, { text: "递归边界" }, { text: "汉诺塔" }, { text: "斐波那契" } ] },
-    },
-
-    /* ===== 26 答疑时间 ===== */
-    {
-      id: 26, type: "grid", title: "答疑时间", subtitle: "常见问题 FAQ", chapterTag: "第 9 讲 · 答疑",
-      data: {
-        cards: [
-          { icon: "🔄", title: "为什么实参没变？", desc: "默认值传递。传的是复印件，改复印件不影响原件。" },
-          { icon: "📝", title: "函数名能随便起吗？", desc: "不能跟关键字重名，最好见名知意，驼峰命名法（如 <code>getMax</code>）。" },
-          { icon: "🌍", title: "全局变量好用吗？", desc: "如果在函数里改了全局变量，外面也会变。但竞赛中尽量少用，容易引发难以排查的 Bug。" },
-        ],
-        extra: { desc: '<b>🔮 预告</b>：既然值传递是复印件，那如果非要传原件怎么办？<br>后面我们会学「引用传参」（加个 <code>&</code> 符号），甚至「指针」。现在只需要记住值传递的规则即可。', variant: 'flat' }
-      }
-    },
-
-    /* ===== 27 本讲英文单词 ===== */
-    {
-      id: 27, type: "glossary", title: "本讲英文单词", subtitle: "记牢拼写，理解原意", chapterTag: "第 9 讲 · 复习",
-      data: {
-        words: [
-          { word: "function", cn: "函数", pron: "/ˈfʌŋkʃn/", origin: "英文原意“功能”", category: "概念" },
-          { word: "return", cn: "返回", pron: "/rɪˈtɜːrn/", origin: "英文原意“返回”", category: "关键字" },
-          { word: "parameter", cn: "参数（形参）", pron: "/pəˈræmɪtər/", origin: "英文原意“界限、参数”", category: "概念" },
-          { word: "argument", cn: "参数（实参）", pron: "/ˈɑːrɡjumənt/", origin: "英文原意“论点、参数”", category: "概念" },
-          { word: "local", cn: "局部的", pron: "/ˈloʊkl/", origin: "英文原意“局部的”", category: "概念" },
-        ],
-      },
-    },
-
-    /* ===== 28 知识清单 ===== */
-    {
-      id: 28, type: "grid", title: "第 8 讲 · 知识清单", subtitle: "一页看完本讲所有重点", chapterTag: "第 9 讲 · 复习",
-      data: {
-        cards: [
-          { icon: "📦", title: "定义与调用", desc: "函数写在 main 前，或提前声明。<br>否则编译器找不到。" },
-          { icon: "⚙️", title: "参数与返回", desc: "形参接收，实参传递。<br>返回用 <code>return</code>，碰到即结束。" },
-          { icon: "🛡️", title: "值传递", desc: "默认传的是复印件。<br>在函数内修改不影响原变量。" },
-          { icon: "🌍", title: "作用域", desc: "局部变量出了函数就销毁。<br>调用栈：先进后出。" },
-        ],
-      },
-    },
-
-    /* ===== 29 结束页 ===== */
-    {
-      id: 29, type: "ending", title: "第八讲结束", subtitle: "你的代码，从此有了骨架", chapterTag: false,
+      id: 25, type: "ending", title: "第九讲结束", subtitle: "你的代码，从此有了骨架", chapterTag: false,
       data: { 
         slogan: "科学教育 · 创新课程 | 像科学家一样思考，像工程师一样解决问题",
         extra: {
